@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Testimonials — Children Book {% endblock %}
+
+
+{% block content %}
+
+<section class="tm-page">
+    <div class="container">
+
+        <div class="services-header">
+            <!-- Pill Badge -->
+            <div class="service-pill">
+                <span class="pill-text">Real Stories. Real Support. Real Success.</span>
+            </div>
+
+            <h1 class="section-title tm-title">What our authors say</h1>
+
+            <p class="section-subtitle center-text mt-2">
+                We’re rated 4.8 on Google from [[current review count]] reviews. Below, authors, parents and publishers who trusted us with their stories tell you how it went, in their own words.
+            </p>
+
+            <a href="{% url 'childapp:contact' %}" class="btn hero-btn-secondary mt-5">
+                Check our Google reviews
+                <img src="{% static 'icons/devicon_google.png' %}">
+            </a>
+
+        </div>
+
+        <!-- Page-number links jump back to this spot -->
+        <div id="reviews" class="tm-list">
+
+            {% if page_obj %}
+            <ul class="row row-cols-1 row-cols-lg-2 g-3 list-unstyled testimonial-grid">
+                {% for item in page_obj %}
+                <li class="col">
+                    <article class="testimonial-card">
+
+                        {% if item.book_image %}
+                        <div class="testimonial-image">
+                            <img src="{{ item.book_image.url }}" alt=""
+                                 width="{{ item.book_image_width }}" height="{{ item.book_image_height }}"
+                                 loading="lazy" decoding="async">
+                        </div>
+                        {% endif %}
+
+                        <div class="testimonial-content">
+                            <div class="testimonial-user">
+                                {% if item.photo %}
+                                <img src="{{ item.photo.url }}" alt="" width="50" height="50" loading="lazy" decoding="async">
+                                {% else %}
+                                <span class="testimonial-initial" aria-hidden="true">{{ item.name|slice:":1" }}</span>
+                                {% endif %}
+                                <div>
+                                    <div class="testimonial-name">{{ item.name }}</div>
+                                    <span class="star-rating" style="--rating: {{ item.rating_percent }}%" role="img" aria-label="Rated {{ item.rating }} out of 5"></span>
+                                </div>
+                            </div>
+                            <p>{{ item.text }}</p>
+                        </div>
+
+                        <span class="quote" aria-hidden="true">”</span>
+
+                    </article>
+                </li>
+                {% endfor %}
+            </ul>
+
+            {% if page_obj.has_other_pages %}
+            <nav class="cat-pager" aria-label="Testimonial pages">
+                {% if page_obj.has_previous %}
+                <a class="cat-pager-link" rel="prev" href="?page={{ page_obj.previous_page_number }}#reviews">Previous</a>
+                {% endif %}
+                <span class="cat-pager-info">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+                {% if page_obj.has_next %}
+                <a class="cat-pager-link" rel="next" href="?page={{ page_obj.next_page_number }}#reviews">Next</a>
+                {% endif %}
+            </nav>
+            {% endif %}
+
+            {% else %}
+            <div class="cat-empty">
+                <h3>No reviews yet</h3>
+                <p>Reader reviews will appear here soon.</p>
+            </div>
+            {% endif %}
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

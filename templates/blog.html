@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Blog — Children Book {% endblock %}
+
+
+{% block content %}
+
+<section class="blog-page">
+    <div class="container">
+
+        <div class="services-header">
+            <!-- Pill Badge -->
+            <div class="service-pill">
+                <span class="pill-text">Storytime &amp; Parenting Hub</span>
+            </div>
+
+            <h1 class="section-title blog-page-title"> Guides for children’s book authors</h1>
+
+            <p class="section-subtitle center-text mt-2">
+                Our illustrators, art directors and project managers have helped more than 500 books into print. Here they share what they’ve learned: what things cost, how long they take, what printers need, and how to choose a style your readers will love. Pick the question you’re stuck on.
+            </p>
+        </div>
+
+        <!-- Links from the page numbers jump back to this spot -->
+        <div id="posts" class="blog-display-area blog-list">
+            <h2 class="visually-hidden">Articles</h2>
+
+            {% if featured %}
+            {% include "partials/blog_featured.html" with post=featured %}
+            {% endif %}
+
+            {% if page_obj %}
+            <div class="row g-4{% if featured %} mt-4{% endif %}">
+                {% for item in page_obj %}
+                <div class="col-md-6 col-lg-4">
+                    {% include "partials/blog_card.html" with post=item %}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            {% if not has_posts %}
+            <div class="cat-empty">
+                <h3>No articles yet</h3>
+                <p>New articles are on the way. Please check back soon.</p>
+            </div>
+            {% endif %}
+
+            {% if page_obj.has_other_pages %}
+            <nav class="cat-pager" aria-label="Article pages">
+                {% if page_obj.has_previous %}
+                <a class="cat-pager-link" rel="prev" href="?page={{ page_obj.previous_page_number }}#posts">Previous</a>
+                {% endif %}
+                <span class="cat-pager-info">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+                {% if page_obj.has_next %}
+                <a class="cat-pager-link" rel="next" href="?page={{ page_obj.next_page_number }}#posts">Next</a>
+                {% endif %}
+            </nav>
+            {% endif %}
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

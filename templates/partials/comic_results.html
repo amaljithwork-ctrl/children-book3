@@ -1,0 +1,46 @@
+{% load static %}
+{% if page_obj %}
+<div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-4 cat-grid">
+    {% for book in page_obj %}
+    <div class="col">
+        <article class="cat-card">
+            <div class="cat-cover">
+                <img src="{{ book.cover.url }}" alt=""
+                     width="{{ book.cover_width }}" height="{{ book.cover_height }}"
+                     loading="lazy" decoding="async">
+            </div>
+            <h3 class="cat-card-title">
+                <a href="{{ book.get_absolute_url }}" class="stretched-link">{{ book.title }}</a>
+            </h3>
+            <p class="cat-card-author">By {{ book.author.name }}</p>
+            <div class="cat-card-foot">
+                <span class="book-age">
+                    <img src="{% static 'icons/glyphs_child-bold.png' %}" alt="">
+                    {{ book.get_age_group_display }}
+                </span>
+                <span class="book-rating" role="img" aria-label="Rated {{ book.rating }} out of 5">{{ book.stars }}</span>
+            </div>
+        </article>
+    </div>
+    {% endfor %}
+</div>
+
+{% if page_obj.has_other_pages %}
+<nav class="cat-pager" aria-label="Comic pages">
+    {% if page_obj.has_previous %}
+    <a class="cat-pager-link" rel="prev" href="?{% if querystring %}{{ querystring }}&amp;{% endif %}page={{ page_obj.previous_page_number }}#comics">Previous</a>
+    {% endif %}
+    <span class="cat-pager-info">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}
+    <a class="cat-pager-link" rel="next" href="?{% if querystring %}{{ querystring }}&amp;{% endif %}page={{ page_obj.next_page_number }}#comics">Next</a>
+    {% endif %}
+</nav>
+{% endif %}
+
+{% else %}
+<div class="cat-empty">
+    <h3>{% if q %}No comics match your search{% else %}No comics yet{% endif %}</h3>
+    <p>{% if q %}Try a different title or author.{% else %}New comics are on the way. Please check back soon.{% endif %}</p>
+    {% if q %}<a href="?" class="btn hero-btn-secondary">Show all comics</a>{% endif %}
+</div>
+{% endif %}

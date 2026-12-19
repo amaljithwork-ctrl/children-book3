@@ -1,0 +1,714 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Home — Children Book {% endblock %}
+
+
+{% block content %}
+
+<section class="hero-section" style="background-image: url('{% static 'images/hero-banner.jpg' %}');">
+
+    <div class="container h-100">
+        <div class="row h-100 align-items-center">
+
+            <!-- Left Content -->
+            <div class="col-12 col-md-6 col-lg-7">
+
+                <!-- Badge -->
+                <div class="hero-badge">
+                    <div class="hero-badge-images">
+                        <img src="{% static 'images/avatar1.jpg' %}" alt="">
+                        <img src="{% static 'images/avatar1.jpg' %}" alt="">
+                        <img src="{% static 'images/avatar1.jpg' %}" alt="">
+                        <img src="{% static 'images/avatar1.jpg' %}" alt="">
+                    </div>
+
+                    <span>Sparking Curiosity & Wonder</span>
+
+                    <img src="{% static 'icons/tabler_arrow-up.png' %}">
+                </div>
+                <!-- Heading -->
+                <h1 class="hero-title">
+                    Where Big Imaginations <br> Meet Beautiful Stories.
+                </h1>
+                <!-- Description -->
+                <p class="hero-description">
+                    A Handpicked Collection Of Magical Children’s Books Crafted By
+                    Passionate Authors. Designed To Ignite Young Minds, Nurture
+                    Empathy, And Make Bedtime The Absolute Best Time Of Day.
+                </p>
+                <!-- Buttons -->
+                <div class="hero-buttons mt-3">
+
+                    <a href="#" class="btn hero-btn-primary">
+                        Explore Books
+                        <img src="{% static 'icons/tabler_arrow-up-white.png' %}">
+                    </a>
+
+                    <a href="#" class="btn hero-btn-secondary"
+                       data-bs-toggle="modal"
+                       data-bs-target="#showreelModal"
+                       data-video-url="https://www.youtube.com/watch?v=0VFm4-kL0gc">
+                        Watch Showreel
+                        <img src="{% static 'icons/streamline_live-video-solid.png' %}" alt="">
+                    </a>
+
+                </div>
+
+                <!-- Mobile Books Slider -->
+                <div class="mobile-books-slider d-lg-none mt-5">
+
+                    <div class="mobile-books-track">
+
+                        <img src="{% static 'images/book1.png' %}">
+                        <img src="{% static 'images/book2.jpg' %}">
+                        <img src="{% static 'images/book3.jfif' %}">
+                        <img src="{% static 'images/book4.jfif' %}">
+
+                        <!-- Duplicate -->
+                        <img src="{% static 'images/book1.png' %}">
+                        <img src="{% static 'images/book2.jpg' %}">
+                        <img src="{% static 'images/book3.jfif' %}">
+                        <img src="{% static 'images/book4.jfif' %}">
+                    </div>
+
+                </div>
+
+
+            </div>
+
+            <!-- Right Books -->
+
+            <div class="col-12 col-md-6 col-lg-5 d-none d-lg-block">
+
+                <div class="books-wrapper">
+
+                    <!-- Left Column -->
+                    <div class="books-column books-down">
+
+                        <img src="{% static 'images/book1.png' %}">
+                        <img src="{% static 'images/book2.jpg' %}">
+                        <img src="{% static 'images/book3.jfif' %}">
+                        <img src="{% static 'images/book4.jfif' %}">
+
+                        <!-- Duplicate -->
+                        <img src="{% static 'images/book1.png' %}">
+                        <img src="{% static 'images/book2.jpg' %}">
+                        <img src="{% static 'images/book3.jfif' %}">
+                        <img src="{% static 'images/book4.jfif' %}">
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="books-column books-up">
+
+                        <img src="{% static 'images/book1.png' %}">
+                        <img src="{% static 'images/book2.jpg' %}">
+                        <img src="{% static 'images/book3.jfif' %}">
+                        <img src="{% static 'images/book4.jfif' %}">
+
+                        <!-- Duplicate -->
+                        <img src="{% static 'images/book1.png' %}">
+                        <img src="{% static 'images/book2.jpg' %}">
+                        <img src="{% static 'images/book3.jfif' %}">
+                        <img src="{% static 'images/book4.jfif' %}">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+    </div>
+
+</section>
+
+<section class="story-section">
+
+    <div class="story-ambient"></div>
+
+    <div class="container">
+
+        <h2 class="story-text" id="scrollText">
+
+            We Believe Every Child Deserves A Story That Makes Them Dream A Little Bigger.
+            Our Collective Of Talented Authors And Illustrators Pours Heart, Humor,
+            And Wonder Into Every Page, Creating Unforgettable Worlds That Children
+            Will Want To Revisit Night After Night.
+
+        </h2>
+
+    </div>
+
+</section>
+
+<section class="service-section">
+    <div class="container">
+
+        <div class="services-header">
+            <!-- Pill Badge -->
+            <div class="service-pill">
+              <span class="pill-text">Service We Can Provide</span>
+            </div>
+
+            <h2 class="section-title">Services We Can Provide</h2>
+        </div>
+
+    </div>
+</section>
+
+<section class="section-bg-image" style="background-image: url('{% static 'images/Frame198.png' %}');">
+    <div class="container">
+
+        <div class="row h-100 align-items-center">
+            <div class="col-md-6">
+                <!-- Pill Badge -->
+                <div class="service-pill">
+                  <span class="pill-text">Our Collections</span>
+                </div>
+
+                <h2 class="section-title">Stories children will treasure for a lifetime</h2>
+
+                <p class="section-subtitle">
+                    Every book in our collection is handpicked by our editorial team  seasoned educators, passionate parents, and lifelong readers ,
+                    to ensure it meets our gold standard for storytelling, illustration quality, and age-appropriate messaging.
+                </p>
+                <p class="section-subtitle">
+                    From laugh-out-loud picture books to quietly moving chapter stories, we believe the right book at the right moment
+                    can change a child's relationship with reading forever.
+                </p>
+
+                <a href="#" class="btn hero-btn-primary">
+                        Explore Books
+                        <img src="{% static 'icons/tabler_arrow-up-white.png' %}">
+                </a>
+            </div>
+            <div class="col-md-6">
+
+                <div class="books-fan" aria-hidden="true">
+                    <figure class="fan-card fan-left">
+                        <img src="{% static 'images/123.png' %}" alt="" width="400" height="440">
+                    </figure>
+                    <figure class="fan-card fan-right">
+                        <img src="{% static 'images/123.png' %}" alt="" width="400" height="440">
+                    </figure>
+                    <figure class="fan-card fan-center">
+                        <img src="{% static 'images/123.png' %}" alt="" width="400" height="440" fetchpriority="high">
+                    </figure>
+                </div>
+
+                <div class="book-swiper swiper d-none">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <img src="{% static 'images/book1.png' %}">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="{% static 'images/book2.jpg' %}">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="{% static 'images/book3.png' %}">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="{% static 'images/book4.png' %}">
+                        </div>
+                    </div>
+
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-button-next"></div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% if latest_books %}
+<section class="service-section">
+    <div class="container">
+
+        <div class="services-header">
+            <!-- Pill Badge -->
+            <div class="service-pill">
+              <span class="pill-text">Fresh Arrivals</span>
+            </div>
+
+            <h2 class="section-title">Latest Books</h2>
+
+            <p class="section-subtitle center-text mt-2">
+                New titles added every month, spanning picture books, middle grade, comics, and more.
+            </p>
+        </div>
+
+        <div class="latest-book-section">
+
+            <div class="row row-cols-2 row-cols-md-4 book-grid">
+
+                {% for book in latest_books %}
+                <div class="col">
+                    <div class="card book-card border-0 h-100">
+                        <div class="book-cover">
+                            <img src="{{ book.cover.url }}" class="card-img-top" alt=""
+                                 width="{{ book.cover_width }}" height="{{ book.cover_height }}"
+                                 loading="lazy" decoding="async">
+                        </div>
+
+                        <div class="card-body">
+                            <h5 class="card-title"><a href="{{ book.get_absolute_url }}" class="stretched-link">{{ book.title }}</a></h5>
+                            <p class="card-text book-author">By {{ book.author.name }}</p>
+                        </div>
+
+                        <div class="card-footer bg-transparent border-0 d-flex justify-content-between align-items-center">
+                            <span class="book-age">
+                                <img src="{% static 'icons/glyphs_child-bold.png' %}" alt="">
+                                {{ book.get_age_group_display }}
+                            </span>
+                            <div class="book-rating" role="img" aria-label="Rated {{ book.rating }} out of 5">{{ book.stars }}</div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+
+            </div>
+
+            <div class="d-flex justify-content-center mt-5">
+                <a href="{% url 'childapp:books' %}" class="btn hero-btn-primary">
+                    Explore Books
+                    <img src="{% static 'icons/tabler_arrow-up-white.png' %}">
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+{% endif %}
+
+<section class="section-bg-image-2" style="background-image: url('{% static 'images/Frame85.png' %}');">
+    <div class="container">
+        <div class="award-content">
+            <!-- Pill -->
+            <div class="d-flex justify-content-center">
+                <div class="award-pill">
+                    <img src="{% static 'icons/fluent-emoji-flat_trophy.png' %}" alt=""><span>Award-Winning Excellence</span>
+                </div>
+            </div>
+            <!-- Heading -->
+            <h2 class="award-title">
+                Award-Winning Stories
+                Crafted For Young Minds
+            </h2>
+
+            <!-- Description -->
+            <p class="award-description">
+                Recognized globally for excellence in children's literature and illustration.
+                We bring beautifully written, highly acclaimed stories to life to inspire
+                the next generation of dreamers.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="testimonial-section">
+    <div class="container">
+
+        <div class="services-header">
+            <!-- Pill Badge -->
+            <div class="service-pill">
+              <span class="pill-text">Real Stories. Real Support. Real Success.</span>
+            </div>
+
+            <h2 class="section-title">What Our Readers Say About Us</h2>
+
+            <p class="section-subtitle center-text mt-2">
+                Discover what it’s like to collaborate with an award-winning creative team that values your voice, honors your vision, and brings your characters to life.
+            </p>
+        </div>
+
+    </div>
+
+
+    <!-- ==========================================
+         TESTIMONIAL MARQUEE
+    =========================================== -->
+
+    <div class="testimonial-marquee">
+
+        <!-- Left white fade -->
+        <div class="testimonial-fade testimonial-fade-left"></div>
+
+        <!-- Right white fade -->
+        <div class="testimonial-fade testimonial-fade-right"></div>
+
+
+        <!-- TOP ROW -->
+        <div class="testimonial-row-wrapper">
+
+            <div class="testimonial-track testimonial-track-top">
+
+                <article class="testimonial-card">
+
+                    <div class="testimonial-image">
+                        <img src="{% static 'images/book-1.jpg' %}" alt="">
+                    </div>
+                    <div class="testimonial-content">
+                        <div class="testimonial-user">
+                            <img src="{% static 'images/user-1.jpg' %}" alt="">
+                            <div>
+                                <div class="testimonial-name">
+                                    John Doe
+                                </div>
+                                <div class="stars">★★★★★</div>
+                            </div>
+
+                        </div>
+                        <p>
+                            The intuitive design and smart features of Capable made it easy to find meaningful connections. It's become my go-to app.
+                        </p>
+
+                    </div>
+                    <span class="quote">”</span>
+
+                </article>
+
+
+                <article class="testimonial-card">
+
+                    <div class="testimonial-image">
+                        <img src="{% static 'images/book-1.jpg' %}" alt="">
+                    </div>
+                    <div class="testimonial-content">
+                        <div class="testimonial-user">
+                            <img src="{% static 'images/user-1.jpg' %}" alt="">
+                            <div>
+                                <div class="testimonial-name">
+                                    John Doe
+                                </div>
+                                <div class="stars">★★★★★</div>
+                            </div>
+
+                        </div>
+                        <p>
+                            The intuitive design and smart features of Capable made it easy to find meaningful connections. It's become my go-to app.
+                        </p>
+
+                    </div>
+                    <span class="quote">”</span>
+
+                </article>
+
+
+                <article class="testimonial-card">
+
+                    <div class="testimonial-image">
+                        <img src="{% static 'images/book-1.jpg' %}" alt="">
+                    </div>
+                    <div class="testimonial-content">
+                        <div class="testimonial-user">
+                            <img src="{% static 'images/user-1.jpg' %}" alt="">
+                            <div>
+                                <div class="testimonial-name">
+                                    John Doe
+                                </div>
+                                <div class="stars">★★★★★</div>
+                            </div>
+
+                        </div>
+                        <p>
+                            The intuitive design and smart features of Capable made it easy to find meaningful connections. It's become my go-to app.
+                        </p>
+
+                    </div>
+                    <span class="quote">”</span>
+
+                </article>
+
+
+                <article class="testimonial-card">
+
+                    <div class="testimonial-image">
+                        <img src="{% static 'images/book-1.jpg' %}" alt="">
+                    </div>
+                    <div class="testimonial-content">
+                        <div class="testimonial-user">
+                            <img src="{% static 'images/user-1.jpg' %}" alt="">
+                            <div>
+                                <div class="testimonial-name">
+                                    John Doe
+                                </div>
+                                <div class="stars">★★★★★</div>
+                            </div>
+
+                        </div>
+                        <p>
+                            The intuitive design and smart features of Capable made it easy to find meaningful connections. It's become my go-to app.
+                        </p>
+
+                    </div>
+                    <span class="quote">”</span>
+
+                </article>
+
+            </div>
+
+        </div>
+
+
+        <!-- BOTTOM ROW -->
+        <div class="testimonial-row-wrapper">
+
+            <div class="testimonial-track testimonial-track-bottom">
+
+                <article class="testimonial-card">
+
+                    <div class="testimonial-image">
+                        <img src="{% static 'images/book-1.jpg' %}" alt="">
+                    </div>
+                    <div class="testimonial-content">
+                        <div class="testimonial-user">
+                            <img src="{% static 'images/user-1.jpg' %}" alt="">
+                            <div>
+                                <div class="testimonial-name">
+                                    John Doe
+                                </div>
+                                <div class="stars">★★★★★</div>
+                            </div>
+
+                        </div>
+                        <p>
+                            The intuitive design and smart features of Capable made it easy to find meaningful connections. It's become my go-to app.
+                        </p>
+
+                    </div>
+                    <span class="quote">”</span>
+
+                </article>
+
+
+                <article class="testimonial-card">
+
+                    <div class="testimonial-image">
+                        <img src="{% static 'images/book-1.jpg' %}" alt="">
+                    </div>
+                    <div class="testimonial-content">
+                        <div class="testimonial-user">
+                            <img src="{% static 'images/user-1.jpg' %}" alt="">
+                            <div>
+                                <div class="testimonial-name">
+                                    John Doe
+                                </div>
+                                <div class="stars">★★★★★</div>
+                            </div>
+
+                        </div>
+                        <p>
+                            The intuitive design and smart features of Capable made it easy to find meaningful connections. It's become my go-to app.
+                        </p>
+
+                    </div>
+                    <span class="quote">”</span>
+
+                </article>
+
+
+                <article class="testimonial-card">
+
+                    <div class="testimonial-image">
+                        <img src="{% static 'images/book-1.jpg' %}" alt="">
+                    </div>
+                    <div class="testimonial-content">
+                        <div class="testimonial-user">
+                            <img src="{% static 'images/user-1.jpg' %}" alt="">
+                            <div>
+                                <div class="testimonial-name">
+                                    John Doe
+                                </div>
+                                <div class="stars">★★★★★</div>
+                            </div>
+
+                        </div>
+                        <p>
+                            The intuitive design and smart features of Capable made it easy to find meaningful connections. It's become my go-to app.
+                        </p>
+
+                    </div>
+                    <span class="quote">”</span>
+
+                </article>
+
+
+                <article class="testimonial-card">
+
+                    <div class="testimonial-image">
+                        <img src="{% static 'images/book-1.jpg' %}" alt="">
+                    </div>
+                    <div class="testimonial-content">
+                        <div class="testimonial-user">
+                            <img src="{% static 'images/user-1.jpg' %}" alt="">
+                            <div>
+                                <div class="testimonial-name">
+                                    John Doe
+                                </div>
+                                <div class="stars">★★★★★</div>
+                            </div>
+
+                        </div>
+                        <p>
+                            The intuitive design and smart features of Capable made it easy to find meaningful connections. It's become my go-to app.
+                        </p>
+
+                    </div>
+                    <span class="quote">”</span>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% if blog_featured %}
+<section class="testimonial-section">
+    <div class="container">
+
+        <div class="blog-header">
+            <div class="blog-content">
+                <!-- Pill Badge -->
+                <div class="service-pill">
+                  <span class="pill-text">Storytime &amp; Parenting Hub</span>
+                </div>
+
+                <h2 class="section-title mt-2">Insights, Tips, and Behind-the-Scenes Magic</h2>
+
+                <p class="section-subtitle center-text mt-2">
+                    Discover expert reading tips for parents, exclusive author interviews, and creative activities designed to cultivate a lifelong love of books in your children.
+                </p>
+            </div>
+
+            <div class="blog-action">
+                <a href="{% url 'childapp:blog' %}" class="btn hero-btn-primary">
+                    View all Articles
+                    <img src="{% static 'icons/tabler_arrow-up-white.png' %}">
+                </a>
+            </div>
+        </div>
+
+        <div class="blog-display-area">
+
+            <!-- Latest article -->
+            {% include "partials/blog_featured.html" with post=blog_featured %}
+
+            <!-- The next three -->
+            {% if blog_posts %}
+            <div class="row mt-4 g-4">
+                {% for item in blog_posts %}
+                <div class="col-md-6 col-lg-4">
+                    {% include "partials/blog_card.html" with post=item %}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+        </div>
+
+    </div>
+</section>
+{% endif %}
+
+<section class="author-hub">
+    <div class="container-fluid">
+
+        <div class="production-section" style="background-image:url('{% static 'images/image29.png' %}');">
+            <div class="production-overlay"></div>
+            <div class="production-content">
+                <!-- Pill -->
+                <div class="service-pill">
+                    <span class="pill-text">Author Production Hub</span>
+                </div>
+                <!-- Heading -->
+                <h2 class="production-title">From Script To Screen And Page</h2>
+                <!-- Description -->
+                <p class="production-description">
+                    Partner With Our Studio To Access Professional Storyboarding,
+                    Custom Cartoons, Dynamic Animations, And Full-Service
+                    Publishing. Tell Us About Your Project, And Let's Map Out
+                    Its Visual Future.
+                </p>
+
+                <!-- Form -->
+                <form class="production-form">
+                    <input type="email" placeholder="Enter Your Email To Get Started">
+                    <button type="submit">Pitch Your Project</button>
+                </form>
+
+                <div class="production-divider">
+                    <span>OR</span>
+                </div>
+
+                <a href="#" class="btn production-btn">
+                    Book a Consultation via Calendly
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<section class="faq-section" style="background-image:url('{% static 'images/image30.jpg' %}');">
+    <div class="container">
+
+        <div class="faq-main-container">
+            <div class="services-header">
+                <!-- Pill Badge -->
+                <div class="service-pill">
+                  <span class="pill-text">Got Questions?</span>
+                </div>
+
+                <h2 class="section-title">Frequently Asked Questions</h2>
+
+                <p class="section-subtitle center-text mt-2">
+                    Everything you need to know about partnering with our award-winning studio, submitting your children's book drafts, and bringing your animated characters to life.
+                </p>
+            </div>
+
+            {% if faqs %}
+            <div class="faq-container mx-auto">
+
+                <div class="accordion accordion-flush" id="accordionFlushExample">
+                    {% include "partials/faq_accordion.html" with accordion_id="accordionFlushExample" %}
+                </div>
+
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="our-updates-section">
+            <div class="services-header">
+
+                <h2 class="section-title">Subscribe to Our Updates</h2>
+
+                <p class="section-subtitle center-text mt-2">
+                    Discover expert reading tips for parents, exclusive author interviews, and creative activities designed to cultivate a lifelong love of books in your children.
+                </p>
+            </div>
+
+            <div class="our-updates-form mx-auto">
+                <!-- Form -->
+                <form class="production-form">
+                    <input type="email" placeholder="Enter Your Email To Get Started">
+                    <button type="submit" class="btn sub-btn">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Decorative Background -->
+    <div class="faq-landscape" style="background-image:url('{% static 'images/image41.jpg' %}');"></div>
+</section>
+
+{% endblock %}

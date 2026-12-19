@@ -1,0 +1,614 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Home — Children Book {% endblock %}
+
+
+{% block content %}
+
+<section class="hero-section" style="background-image: url('{% static 'images/hero-banner.jpg' %}');">
+
+    <div class="container h-100">
+        <div class="row h-100 align-items-center">
+
+            <!-- Left Content -->
+            <div class="col-12 col-md-6 col-lg-7">
+
+                <!-- Badge -->
+                <div class="hero-badge">
+                    <div class="hero-badge-images">
+                        <img src="{% static 'images/avatar1.jpg' %}" alt="">
+                        <img src="{% static 'images/avatar1.jpg' %}" alt="">
+                        <img src="{% static 'images/avatar1.jpg' %}" alt="">
+                        <img src="{% static 'images/avatar1.jpg' %}" alt="">
+                    </div>
+
+                    <span>A children's book illustration studio in Technopark, Trivandrum</span>
+
+                    <img src="{% static 'icons/tabler_arrow-up.png' %}">
+                </div>
+                <!-- Heading -->
+                <h1 class="hero-title">
+                    Children’s book illustration that lets your story leap off the page
+                </h1>
+                <!-- Description -->
+                <p class="hero-description">
+                    You have the story. We’ll draw the world it lives in. Since 2012, the Children’s Book team has illustrated more than 500 children’s books for a global community of authors. One in-house team takes your book from first sketch to print-ready pages, and every illustration is yours.
+                </p>
+                <!-- Buttons -->
+                <div class="hero-buttons mt-3">
+
+                    <a href="{% url 'childapp:contact' %}" class="btn hero-btn-primary">
+                        Get my free book quote
+                        <img src="{% static 'icons/tabler_arrow-up-white.png' %}">
+                    </a>
+
+                    <a href="{% url 'childapp:books' %}" class="btn hero-btn-secondary">
+                        See books we've illustrated
+                        <img src="{% static 'icons/streamline_live-video-solid.png' %}" alt="">
+                    </a>
+
+                </div>
+
+                <!-- Mobile Books Slider (pictures come from "Hero images" in the admin) -->
+                {% if hero_mobile %}
+                <div class="mobile-books-slider d-lg-none mt-5" aria-hidden="true">
+
+                    <div class="mobile-books-track">
+                        {% for item in hero_mobile %}
+                        <img src="{{ item.image.url }}" alt="" decoding="async">
+                        {% endfor %}
+
+                        <!-- Duplicate (makes the loop seamless) -->
+                        {% for item in hero_mobile %}
+                        <img src="{{ item.image.url }}" alt="" loading="lazy" decoding="async">
+                        {% endfor %}
+                    </div>
+
+                </div>
+                {% endif %}
+
+
+            </div>
+
+            <!-- Right Books -->
+            {% if hero_left %}
+            <div class="col-12 col-md-6 col-lg-5 d-none d-lg-block" aria-hidden="true">
+
+                <div class="books-wrapper">
+
+                    <!-- Left Column -->
+                    <div class="books-column books-down">
+                        {% for item in hero_left %}
+                        <img src="{{ item.image.url }}" alt="" decoding="async">
+                        {% endfor %}
+
+                        <!-- Duplicate -->
+                        {% for item in hero_left %}
+                        <img src="{{ item.image.url }}" alt="" loading="lazy" decoding="async">
+                        {% endfor %}
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="books-column books-up">
+                        {% for item in hero_right %}
+                        <img src="{{ item.image.url }}" alt="" decoding="async">
+                        {% endfor %}
+
+                        <!-- Duplicate -->
+                        {% for item in hero_right %}
+                        <img src="{{ item.image.url }}" alt="" loading="lazy" decoding="async">
+                        {% endfor %}
+                    </div>
+
+                </div>
+
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+
+    <!-- Floating Bear -->
+    <div class="hero-bear">
+        <img src="{% static 'images/hero-section-bear-float.webp' %}" alt="">
+    </div>
+
+</section>
+
+<section class="story-section">
+
+    <div class="story-ambient"></div>
+
+    <div class="container">
+
+        <h2 class="story-text" id="scrollText">
+
+            We Believe Every Child Deserves A Story That Makes Them Dream A Little Bigger.
+            Our Collective Of Talented Authors And Illustrators Pours Heart, Humor,
+            And Wonder Into Every Page, Creating Unforgettable Worlds That Children
+            Will Want To Revisit Night After Night.
+
+        </h2>
+
+    </div>
+
+</section>
+
+<section class="service-section">
+    <div class="container">
+
+        <div class="services-header">
+            <!-- Pill Badge -->
+            <div class="service-pill">
+              <span class="pill-text">Services we provide</span>
+            </div>
+
+            <h2 class="section-title">Where are you with your book? Start there.</h2>
+            <p class="section-subtitle center-text mt-2">
+                Some authors come to Children’s Book with just a manuscript. Some already know their main character. Others have a finished book to launch. Pick the card that sounds like you.
+            </p>
+        </div>
+
+        <!-- ===== Service cards ===== -->
+        <div class="row g-4 svc-cards">
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <a href="#" class="svc-card">
+                    <span class="svc-ico svc-ico-blue">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                        </svg>
+                    </span>
+                    <h3 class="svc-card-title">"I have a story, but no pictures yet." Illustration and character design:</h3>
+                    <p class="svc-card-text">
+                        Every page depends on your characters, so we start there. Our designers refine them with you, then our illustrators build every spread around them in the style your story needs.
+                    </p>
+                    <span class="svc-card-foot">
+                        <span class="svc-tag">Start with my characters</span>
+                        <span class="svc-arrow" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </span>
+                    </span>
+                </a>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <a href="#" class="svc-card">
+                    <span class="svc-ico svc-ico-amber">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="4" width="4" height="16" rx="1"/>
+                            <rect x="9" y="4" width="4" height="16" rx="1"/>
+                            <rect x="15" y="5" width="4" height="15" rx="1" transform="rotate(-14 17 12.5)"/>
+                        </svg>
+                    </span>
+                    <h3 class="svc-card-title">"I have pictures, but it isn't a book yet." Cover, layout and print-ready files:</h3>
+                    <p class="svc-card-text">
+                         A drawing still has to fit the page. We set the trim size, bleed and text and design your cover, ready for Amazon KDP, IngramSpark or any printer.
+                    </p>
+                    <span class="svc-card-foot">
+                        <span class="svc-tag">Get my files print-ready</span>
+                        <span class="svc-arrow" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </span>
+                    </span>
+                </a>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <a href="#" class="svc-card">
+                    <span class="svc-ico svc-ico-violet">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                        </svg>
+                    </span>
+                    <h3 class="svc-card-title"> "My book is done. How do I get it noticed?" Launch videos and graphics:</h3>
+                    <p class="svc-card-text">
+                        We turn your illustrations into an animated book trailer, a read-along video, social posts and launch graphics, usually within a week.
+                    </p>
+                    <span class="svc-card-foot">
+                        <span class="svc-tag">Plan my book launch</span>
+                        <span class="svc-arrow" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </span>
+                    </span>
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<section class="section-bg-image" style="background-image: url('{% static 'images/our-collection.webp' %}');">
+    <div class="container">
+
+        <div class="row h-100 align-items-center">
+            <div class="col-md-6">
+                <!-- Pill Badge -->
+                <div class="service-pill">
+                  <span class="pill-text">Our Collections</span>
+                </div>
+
+                <h2 class="section-title">Stories children will treasure for a lifetime</h2>
+
+                <p class="section-subtitle">
+                    Every book in our collection is handpicked by our editorial team  seasoned educators, passionate parents, and lifelong readers ,
+                    to ensure it meets our gold standard for storytelling, illustration quality, and age-appropriate messaging.
+                </p>
+                <p class="section-subtitle">
+                    From laugh-out-loud picture books to quietly moving chapter stories, we believe the right book at the right moment
+                    can change a child's relationship with reading forever.
+                </p>
+
+                <a href="{% url 'childapp:books' %}" class="btn hero-btn-primary">
+                        Explore Books
+                        <img src="{% static 'icons/tabler_arrow-up-white.png' %}">
+                </a>
+            </div>
+            <div class="col-md-6">
+
+                <!-- Three covers: the first is the centre one -->
+                {% if fan_books %}
+                <div class="books-fan" aria-hidden="true">
+                    <figure class="fan-card fan-left">
+                        <img src="{{ fan_books.1.cover.url }}" alt="" width="400" height="440" loading="lazy" decoding="async">
+                    </figure>
+                    <figure class="fan-card fan-right">
+                        <img src="{{ fan_books.2.cover.url }}" alt="" width="400" height="440" loading="lazy" decoding="async">
+                    </figure>
+                    <figure class="fan-card fan-center">
+                        <img src="{{ fan_books.0.cover.url }}" alt="" width="400" height="440" loading="lazy" decoding="async">
+                    </figure>
+                </div>
+                {% endif %}
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% if latest_books %}
+<section class="service-section">
+    <div class="container">
+
+        <div class="services-header">
+            <!-- Pill Badge -->
+            <div class="service-pill">
+              <span class="pill-text">Latest Books</span>
+            </div>
+
+            <h2 class="section-title">A look at the stories we’ve brought to life</h2>
+
+            <p class="section-subtitle center-text mt-2">
+                Discover the books we’ve illustrated, each with its own distinct style and story. See how each story found its visual voice.
+            </p>
+        </div>
+
+        <div class="latest-book-section">
+
+            <div class="row row-cols-2 row-cols-md-4 book-grid">
+
+                {% for book in latest_books %}
+                <div class="col">
+                    <div class="card book-card border-0 h-100">
+                        <div class="book-cover">
+                            <img src="{{ book.cover.url }}" class="card-img-top" alt=""
+                                 width="{{ book.cover_width }}" height="{{ book.cover_height }}"
+                                 loading="lazy" decoding="async">
+                        </div>
+
+                        <div class="card-body">
+                            <h5 class="card-title"><a href="{{ book.get_absolute_url }}" class="stretched-link">{{ book.title }}</a></h5>
+                            <p class="card-text book-author">By {{ book.author.name }}</p>
+                        </div>
+
+                        <div class="card-footer bg-transparent border-0 d-flex justify-content-between align-items-center">
+                            <span class="book-age">
+                                <img src="{% static 'icons/glyphs_child-bold.png' %}" alt="">
+                                {{ book.get_age_group_display }}
+                            </span>
+                            <div class="book-rating" role="img" aria-label="Rated {{ book.rating }} out of 5">{{ book.stars }}</div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+
+            </div>
+
+            <div class="d-flex justify-content-center mt-5">
+                <a href="{% url 'childapp:books' %}" class="btn hero-btn-primary">
+                    Browse the full portfolio
+                    <img src="{% static 'icons/tabler_arrow-up-white.png' %}">
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+{% endif %}
+
+<section class="section-bg-image-2" style="background-image: url('{% static 'images/award-section-bg.webp' %}');">
+    <div class="container-fluid">
+        <div class="row align-items-center g-4">
+
+            <!-- Left Column: 1st Place Badge -->
+            <div class="col-12 col-lg-3 d-flex justify-content-center">
+                <img src="{% static 'images/award-bdge.webp' %}" alt="1st Place Award Badge" class="img-fluid award-badge-img">
+            </div>
+
+            <!-- Center Column: Text Content -->
+            <div class="col-12 col-lg-6">
+                <div class="award-content text-center">
+                    <!-- Pill -->
+                    <div class="d-flex justify-content-center">
+                        <div class="award-pill">
+                            <img src="{% static 'icons/fluent-emoji-flat_trophy.png' %}" alt="">
+                            <span>Award-winning stories</span>
+                        </div>
+                    </div>
+
+                    <!-- Heading -->
+                    <h2 class="award-title">
+                        Don’t just take our word for it: discover our award-winning work
+                    </h2>
+
+                    <!-- Description -->
+                    <p class="award-description">
+                        Our illustrations for Baby Dragon’s Big Sneeze took first place at the Outstanding Creator Awards for Illustrated and Picture Books for Children. Our characters have also earned honourable mentions for Best Character, Cutest Character and Best Illustrated.
+                    </p>
+
+                    <div class="d-flex justify-content-center mt-4 mt-lg-5">
+                        <a href="{% url 'childapp:awards' %}" class="btn hero-btn-primary">
+                            See the award-winning books
+                            <img src="{% static 'icons/tabler_arrow-up-white.png' %}" alt="">
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Bear Illustration pinned to bottom -->
+            <div class="col-12 col-lg-3 d-flex flex-column align-items-center align-self-stretch">
+                <img src="{% static 'images/award-bdge-bear.webp' %}" alt="Bear and child illustration" class="img-fluid award-bear-img mt-auto">
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% if marquee_top %}
+<section class="testimonial-section">
+    <div class="container">
+
+        <div class="services-header">
+            <!-- Pill Badge -->
+            <div class="service-pill">
+              <span class="pill-text">What parents say</span>
+            </div>
+
+            <h2 class="section-title">What authors and parents say about working with Children’s Book</h2>
+
+            <p class="section-subtitle center-text mt-2">
+                Discover what it’s like to collaborate with an award-winning creative team that values your voice, honors your vision, and brings your characters to life.
+            </p>
+        </div>
+
+    </div>
+
+
+    <!-- ==========================================
+         TESTIMONIAL MARQUEE (reviews come from the admin)
+    =========================================== -->
+
+    <div class="testimonial-marquee">
+
+        <!-- Left white fade -->
+        <div class="testimonial-fade testimonial-fade-left"></div>
+
+        <!-- Right white fade -->
+        <div class="testimonial-fade testimonial-fade-right"></div>
+
+
+        <!-- TOP ROW -->
+        <div class="testimonial-row-wrapper">
+
+            <div class="testimonial-track testimonial-track-top">
+                {% for item in marquee_top %}
+                {% include "partials/testimonial_card.html" %}
+                {% endfor %}
+            </div>
+
+        </div>
+
+
+        <!-- BOTTOM ROW -->
+        <div class="testimonial-row-wrapper">
+
+            <div class="testimonial-track testimonial-track-bottom">
+                {% for item in marquee_bottom %}
+                {% include "partials/testimonial_card.html" %}
+                {% endfor %}
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="d-flex justify-content-center mt-4">
+        <a href="{% url 'childapp:testimonials' %}" class="btn hero-btn-secondary">
+            Read their stories
+            <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+    </div>
+
+</section>
+{% endif %}
+
+{% if blog_featured %}
+<section class="testimonial-section">
+    <div class="container">
+
+        <div class="blog-header">
+            <div class="blog-content">
+                <!-- Pill Badge -->
+                <div class="service-pill">
+                  <span class="pill-text">Blog highlights</span>
+                </div>
+
+                <h2 class="section-title mt-2">Not sure what comes next? Start with these guides</h2>
+
+                <p class="section-subtitle center-text mt-2">
+                    What should illustration cost? How long does it take? Who owns the pictures? Our team answers the questions authors ask us most.
+                </p>
+            </div>
+
+            <div class="blog-action">
+                <a href="{% url 'childapp:blog' %}" class="btn hero-btn-primary">
+                    See all guides
+                    <img src="{% static 'icons/tabler_arrow-up-white.png' %}">
+                </a>
+            </div>
+        </div>
+
+        <div class="blog-display-area">
+
+            <!-- Latest article -->
+            {% include "partials/blog_featured.html" with post=blog_featured %}
+
+            <!-- The next three -->
+            {% if blog_posts %}
+            <div class="row mt-4 g-4">
+                {% for item in blog_posts %}
+                <div class="col-md-6 col-lg-4">
+                    {% include "partials/blog_card.html" with post=item %}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+        </div>
+
+    </div>
+</section>
+{% endif %}
+
+<section class="author-hub">
+    <div class="container-fluid">
+
+        <div class="production-section" style="background-image:url('{% static 'images/cover-section-2.webp' %}');">
+            <div class="production-overlay"></div>
+            <div class="production-content">
+                <!-- Pill -->
+                <div class="service-pill">
+                    <span class="pill-text">Author Production Hub</span>
+                </div>
+                <!-- Heading -->
+                <h2 class="production-title">From Script To Screen And Page</h2>
+                <!-- Description -->
+                <p class="production-description">
+                    Partner With Our Studio To Access Professional Storyboarding,
+                    Custom Cartoons, Dynamic Animations, And Full-Service
+                    Publishing. Tell Us About Your Project, And Let's Map Out
+                    Its Visual Future.
+                </p>
+
+                <!-- Form -->
+                <form class="production-form">
+                    <input type="email" placeholder="Enter Your Email To Get Started">
+                    <button type="submit">Pitch Your Project</button>
+                </form>
+
+                <div class="production-divider">
+                    <span>OR</span>
+                </div>
+
+                <a href="#" class="btn production-btn">
+                    Book a Consultation via Calendly
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<section class="faq-section" style="background-image:url('{% static 'images/PCB_Site_07.webp' %}');">
+    <div class="container-fluid">
+
+        <div class="our-updates-section">
+            <div class="container">
+                <div class="row align-items-end g-4">
+                    <!-- Left Column: Text & Form -->
+                    <div class="col-12 col-md-7 col-lg-7">
+                        <div class="services-header our-updates-header text-start">
+                            <h2 class="section-title mb-3">Still writing? We'll help you get there</h2>
+
+                            <p class="section-subtitle mt-2 mb-0">
+                                One email [[a month]] from the [[Brand name]] team with practical advice on writing, illustrating and publishing your children's book. No sales pitches, and you can unsubscribe with one click.
+                            </p>
+                        </div>
+
+                        <div class="our-updates-form">
+                            <form class="production-form d-flex flex-column flex-sm-row align-items-stretch gap-3 mb-0">
+                                <input
+                                    type="email"
+                                    class="form-control updates-input"
+                                    placeholder="Enter Your Email To Get Started"
+                                    required
+                                >
+                                <button type="submit" class="btn sub-btn text-nowrap">
+                                    Send me the author guides
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Illustration -->
+                    <div class="col-12 col-md-5 col-lg-5 text-center text-md-end">
+                        <img
+                            src="{% static 'images/subscribe.png' %}"
+                            alt="Girl holding an envelope next to a blue bear"
+                            class="our-updates-illustration img-fluid"
+                        >
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-main-container">
+            <div class="services-header">
+                <!-- Pill Badge -->
+                <div class="service-pill">
+                  <span class="pill-text">FAQs</span>
+                </div>
+
+                <h2 class="section-title">The questions every author asks before they start</h2>
+
+                <p class="section-subtitle center-text mt-2 d-none">
+                    The first question opens by default, so the visitor sees an answer before they click.
+                </p>
+            </div>
+
+            {% if faqs %}
+            <div class="faq-container mx-auto">
+
+                <div class="accordion accordion-flush" id="accordionFlushExample">
+                    {% include "partials/faq_accordion.html" with accordion_id="accordionFlushExample" %}
+                </div>
+
+            </div>
+            {% endif %}
+        </div>
+
+    </div>
+
+    <!-- Decorative Background -->
+    <div class="faq-landscape" style="background-image:url('{% static 'images/PCB_Site_07.webp' %}');"></div>
+</section>
+
+{% endblock %}

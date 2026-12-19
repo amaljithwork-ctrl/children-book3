@@ -1,0 +1,39 @@
+{% load static %}
+<article class="card blog-featured-card">
+    <div class="row g-0">
+        <div class="col-lg-6">
+            <div class="featured-media">
+                <img src="{{ post.cover.url }}" class="featured-image" alt=""
+                     width="{{ post.cover_width }}" height="{{ post.cover_height }}"
+                     decoding="async">
+            </div>
+        </div>
+        <div class="col-lg-6 d-flex align-items-center">
+            <div class="card-body featured-card-body w-100">
+                {% if post.category %}
+                <div class="service-pill">
+                    <span class="pill-text">{{ post.category.name }}</span>
+                </div>
+                {% endif %}
+                <h3 class="blog-title">
+                    <a href="{{ post.get_absolute_url }}" class="blog-link">{{ post.title }}</a>
+                </h3>
+                <p class="blog-description">{{ post.card_excerpt |truncatewords:50 }}</p>
+                <div class="blog-footer">
+                    <div class="blog-meta">
+                        <span class="blog-date">
+                            <img src="{% static 'icons/solar_calendar-linear.png' %}" alt="">
+                            {{ post.published_on|date:"F j, Y" }}
+                        </span>
+                        {% include "partials/blog_byline.html" %}
+                    </div>
+
+                    <a href="{{ post.get_absolute_url }}" class="btn hero-btn-primary">
+                        Read More
+                        <img src="{% static 'icons/tabler_arrow-up-white.png' %}" alt="">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</article>

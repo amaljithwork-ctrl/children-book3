@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Authors — Children Book {% endblock %}
+
+
+{% block content %}
+
+<!-- ===== Hero ===== -->
+<section class="auth-hero">
+    <div class="container">
+
+        <div class="hero-badge page-hero-badge">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/>
+            </svg>
+            <span>Creative Guild &amp; Illustrator Directory</span>
+        </div>
+
+        <h1 class="hero-title page-hero-title auth-title">
+            Authors like you, with books they’re proud of
+        </h1>
+
+        <p class="hero-description auth-lead">
+            Grandparents writing for their grandchildren, teachers with a lesson to share, entrepreneurs building a series, and small publishers. Many of our authors had never published a book before they came to us. Here are a few of them, with their permission. Maybe you’ll recognise yourself.
+        </p>
+
+        <!-- The figures are counted from the database -->
+        <ul class="auth-stats">
+            <li class="auth-stat"><span class="auth-dot" aria-hidden="true"></span><strong>{{ stats.creators }}</strong> Active Creators</li>
+            <li class="auth-stat">
+                <svg class="auth-stat-gold" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                <strong>{{ stats.awards }}</strong> Literary Awards
+            </li>
+            <li class="auth-stat">
+                <svg class="auth-stat-blue" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                <strong>{{ stats.languages }}</strong> Languages
+            </li>
+        </ul>
+
+        <!-- Search and filters -->
+        <form class="auth-filter" action="" method="get" role="search" data-author-filter>
+
+            <div class="auth-field auth-search">
+                <label class="visually-hidden" for="authorSearch">Search authors</label>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" id="authorSearch" name="q" value="{{ q }}"
+                       placeholder="Search author, illustrator, or keyword..." autocomplete="off">
+            </div>
+
+            <div class="auth-field">
+                <label class="visually-hidden" for="authorRole">Role</label>
+                <select id="authorRole" name="role">
+                    <option value="">Role / All Crafts</option>
+                    {% for item in roles %}
+                    <option value="{{ item }}"{% if item == role %} selected{% endif %}>{{ item }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="auth-field">
+                <label class="visually-hidden" for="authorLanguage">Language</label>
+                <select id="authorLanguage" name="language">
+                    <option value="">Language / All</option>
+                    {% for item in languages %}
+                    <option value="{{ item.slug }}"{% if item.slug == language %} selected{% endif %}>{{ item.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="auth-field">
+                <label class="visually-hidden" for="authorSort">Sort by</label>
+                <select id="authorSort" name="sort">
+                    {% for value, label in sort_choices %}
+                    <option value="{{ value }}"{% if value == sort %} selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <input type="hidden" name="specialty" value="{{ specialty }}">
+            <button type="submit" class="visually-hidden">Search</button>
+        </form>
+
+        {% if specialties %}
+        <div class="auth-specialties">
+            <span class="auth-specialties-label">Specialties:</span>
+            {% for item in specialties %}
+            <a href="?specialty={{ item.slug }}" class="auth-chip{% if item.slug == specialty %} is-active{% endif %}" data-specialty="{{ item.slug }}">{{ item.name }}</a>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+    </div>
+</section>
+
+
+<!-- ===== Our authors ===== -->
+<section class="auth-section">
+    <div class="container">
+
+        <div class="services-header">
+            <span class="service-pill">Book Category Explorer</span>
+            <h2 class="section-title cat-title">Our Authors</h2>
+        </div>
+
+        <p class="visually-hidden" role="status" data-author-status></p>
+
+        <!-- The same partial is sent back by the filter requests -->
+        <div class="auth-results" data-author-results aria-busy="false">
+            {% include "partials/author_results.html" %}
+        </div>
+
+    </div>
+</section>
+
+<section class="author-hub">
+    <div class="container-fluid">
+
+        <div class="production-section" style="background-image:url('{% static 'images/authors-newletter.webp' %}');">
+            <div class="production-overlay"></div>
+            <div class="production-content">
+
+                <!-- Heading -->
+                <h2 class="production-title">Ready to Turn Your Story Into a Bestselling Children’s Book?</h2>
+                <!-- Description -->
+                <p class="production-description">
+                    Send us your manuscript idea, draft, or concept for a free creative consultation, style guidance, and a transparent project quote.
+                </p>
+
+                <a href="#" class="btn production-btn production-btn-hug">
+                    Schedule a Creative Call
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<script src="{% static 'js/author-filters.js' %}" defer></script>
+
+{% endblock %}

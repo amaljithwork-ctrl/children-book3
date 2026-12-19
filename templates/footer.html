@@ -1,0 +1,100 @@
+
+{% load static %}
+
+<footer class="footer-section">
+    <div class="container">
+
+        <div class="row gy-5">
+
+            <!-- Company -->
+            <div class="col-lg-4">
+                <a href="/" class="footer-logo">
+                    <img src="{% static 'images/Frame1.png' %}" alt="Children Books">
+                </a>
+                <p class="footer-desc">
+                    Children’s Book is a children’s book illustration studio in Technopark, Trivandrum, India, illustrating books for a global community of authors since 2012.
+                </p>
+                <div class="footer-social">
+                    <a href="#"><img src="{% static 'icons/ri_facebook-fill.png' %}"> </a>
+                    <a href="#"><img src="{% static 'icons/mingcute_youtube-line.png' %}"> </a>
+                    <a href="#"><img src="{% static 'icons/akar-icons_behance-fill.png' %}"> </a>
+                    <a href="#"><img src="{% static 'icons/lets-icons_insta.png' %}"> </a>
+                    <a href="#"><img src="{% static 'icons/icon-park-outline_dribble.png' %}"> </a>
+                </div>
+            </div>
+
+
+            <!-- Quick Links -->
+            <div class="col-lg-2 col-md-4">
+                <h6 class="footer-title">Quick Links</h6>
+                <ul class="footer-links">
+                    <li><a href="{% url 'childapp:home' %}">Home</a></li>
+                    <li><a href="{% url 'childapp:about' %}">About</a></li>
+                    <li><a href="{% url 'childapp:services' %}">Services</a></li>
+                    <li><a href="{% url 'childapp:contact' %}">Contact</a></li>
+                </ul>
+            </div>
+
+
+            <!-- Explore -->
+            <div class="col-lg-2 col-md-4">
+                <h6 class="footer-title">Explore</h6>
+                <ul class="footer-links">
+                    <li><a href="{% url 'childapp:books' %}">Books</a></li>
+                    <li><a href="{% url 'childapp:authors' %}">Authors</a></li>
+                    <li><a href="{% url 'childapp:comics' %}">Comics</a></li>
+                    <li><a href="{% url 'childapp:blog' %}">Blog</a></li>
+                </ul>
+            </div>
+
+
+            <!-- Resources -->
+            <div class="col-lg-2 col-md-4">
+                <h6 class="footer-title">Resources</h6>
+                <ul class="footer-links">
+                    <li><a href="{% url 'childapp:awards' %}">Awards</a></li>
+                    <li><a href="{% url 'childapp:testimonials' %}">Testimonials</a></li>
+                    <li><a href="{% url 'childapp:faq' %}">FAQs</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+
+
+            <!-- Contact -->
+            <div class="col-lg-2 col-md-4">
+                <h6 class="footer-title">Contact</h6>
+                <ul class="footer-links footer-contact">
+                    <li>
+                        Technopark,<br>
+                        Trivandrum, Kerala
+                    </li>
+                    <li>
+                        <a href="tel:+919876543210">
+                            +91 98765 43210
+                        </a>
+                    </li>
+                    <li>
+                        <a href="mailto:hello@childrenbooks.com">
+                            hello@childrenbooks.com
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <div class="footer-bottom-links">
+                <span>
+                    2026. <a href="http://medowaglobal.com/" target="_blank" class="underline-primary">Children Books</a>. All Rights Reserved
+                </span>
+            </div>
+            <div class="footer-bottom-links">
+                <span>
+                    Crafted by <a href="http://medowaglobal.com/" target="_blank" class="underline-primary">Medowa Global</a>
+                </span>
+            </div>
+        </div>
+
+    </div>
+</footer>

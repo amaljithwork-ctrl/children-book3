@@ -1,0 +1,27 @@
+{% comment %}
+Reusable FAQ accordion items.
+Pass:  faqs          the queryset from the view
+       accordion_id  a unique id for the accordion on this page
+       first_open    True to open the first question by default (optional)
+{% endcomment %}
+{% for faq in faqs %}
+<div class="accordion-item faq-home-accordion-item">
+    <h3 class="accordion-header header-r-0">
+        <button class="accordion-button faq-home-button{% if not first_open or not forloop.first %} collapsed{% endif %}"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#{{ accordion_id }}-{{ forloop.counter }}"
+                aria-expanded="{% if first_open and forloop.first %}true{% else %}false{% endif %}"
+                aria-controls="{{ accordion_id }}-{{ forloop.counter }}">
+            {{ faq.question }}
+        </button>
+    </h3>
+    <div id="{{ accordion_id }}-{{ forloop.counter }}"
+         class="accordion-collapse collapse{% if first_open and forloop.first %} show{% endif %}"
+         data-bs-parent="#{{ accordion_id }}">
+        <div class="accordion-body accordion-body-faq">
+            {{ faq.answer|linebreaksbr }}
+        </div>
+    </div>
+</div>
+{% endfor %}

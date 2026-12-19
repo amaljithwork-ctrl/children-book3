@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ author.name }} — Children Book {% endblock %}
+
+
+{% block content %}
+
+<!-- ===== Top: profile, quote and biography ===== -->
+<section class="ad-hero">
+    <div class="container">
+        <div class="row g-4 g-lg-5">
+
+            <!-- Photo and translations -->
+            <div class="col-12 col-md-5 col-lg-4">
+                <aside class="ad-profile">
+
+                    <div class="ad-photo">
+                        {% if author.photo %}
+                        <img src="{{ author.photo.url }}" alt="{{ author.name }}"
+                             width="{{ author.photo_width }}" height="{{ author.photo_height }}"
+                             fetchpriority="high" decoding="async">
+                        {% else %}
+                        <span class="auth-initial" aria-hidden="true">{{ author.name|slice:":1" }}</span>
+                        {% endif %}
+                    </div>
+
+                    {% if author.translations_badge or author.translations_note %}
+                    <div class="ad-trans">
+                        <div class="ad-trans-head">
+                            <span>Notable Translations</span>
+                            {% if author.translations_badge %}<strong>{{ author.translations_badge }}</strong>{% endif %}
+                        </div>
+                        {% if author.translations_percent %}
+                        <div class="ad-bar" aria-hidden="true"><span style="width: {{ author.translations_percent }}%"></span></div>
+                        {% endif %}
+                        {% if author.translations_note %}<p>{{ author.translations_note }}</p>{% endif %}
+                    </div>
+                    {% endif %}
+
+                </aside>
+            </div>
+
+            <!-- Name, quote and biography -->
+            <div class="col-12 col-md-7 col-lg-8">
+
+                {% if author.eyebrow or author.eyebrow_note %}
+                <p class="bd-eyebrow">
+                    {% if author.eyebrow %}<span>{{ author.eyebrow }}</span>{% endif %}
+                    {% if author.eyebrow_note %}<span class="bd-eyebrow-note">{{ author.eyebrow_note }}</span>{% endif %}
+                </p>
+                {% endif %}
+
+                <h1 class="ad-name">
+                    {{ author.name }}
+                    {% if author.is_verified %}
+                    <svg class="bd-verified" viewBox="0 0 24 24" role="img" aria-label="Verified author"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>
+                    {% endif %}
+                </h1>
+
+                {% if author.headline %}
+                <p class="ad-headline">{{ author.headline }}</p>
+                {% endif %}
+
+                {% if author.quote %}
+                <figure class="ad-quote">
+                    <blockquote>&ldquo;{{ author.quote }}&rdquo;</blockquote>
+                    {% if author.quote_source or author.quote_note %}
+                    <figcaption>
+                        {% if author.quote_source %}<strong>{{ author.quote_source }}</strong>{% endif %}
+                        {% if author.quote_note %}<span>{% if author.quote_source %}&bull; {% endif %}{{ author.quote_note }}</span>{% endif %}
+                    </figcaption>
+                    {% endif %}
+                </figure>
+                {% endif %}
+
+                <!-- The biography is always shown. It uses the full biography, or the short bio when that is empty. -->
+                <article class="ad-bio">
+                    <header class="ad-bio-head">
+                        <h2>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                            Author Biography &amp; Literary Journey
+                        </h2>
+                        <span class="ad-tag">Archival Record</span>
+                    </header>
+
+                    {% with text=author.biography|default:author.bio %}
+                    <div class="ad-bio-text">
+                        {% if text %}{{ text|linebreaks }}{% else %}<p>The biography will be added soon.</p>{% endif %}
+                    </div>
+                    {% endwith %}
+
+                    {% if author.synopsis %}
+                    <div class="ad-synopsis">
+                        <strong>English Biographical Synopsis</strong>
+                        <p>{{ author.synopsis }}</p>
+                    </div>
+                    {% endif %}
+
+                    <div class="ad-actions">
+                        <a class="btn hero-btn-primary bd-btn ad-refer"
+                           href="mailto:?subject={{ author.name|urlencode:'' }}&amp;body={{ request.build_absolute_uri|urlencode:'' }}">
+                            Refer
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </a>
+
+                        <button type="button" class="btn hero-btn-secondary bd-btn" data-share
+                                data-share-title="{{ author.name }}" data-share-text="Have a look at {{ author.name }}'s profile">
+                            <span data-share-label>Share profile to your friend</span>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                        </button>
+                    </div>
+                </article>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ===== Major honors ===== -->
+{% if author.awards.all %}
+<section class="ad-awards">
+    <div class="container">
+
+        <div class="ad-awards-head">
+            <div>
+                {% if author.role %}
+                <span class="bd-role">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                    {{ author.role }}
+                </span>
+                {% endif %}
+                <h2 class="ad-awards-title">Major Honors &amp; Literary Distinctions</h2>
+            </div>
+            {% if author.awards_summary %}
+            <p class="ad-awards-note">{{ author.awards_summary }}</p>
+            {% endif %}
+        </div>
+
+        <ul class="row row-cols-2 row-cols-md-3 row-cols-xl-6 g-3 list-unstyled ad-award-grid">
+            {% for award in author.awards.all %}
+            <li class="col">
+                <article class="ad-award ad-award--{{ award.icon }}">
+                    <div class="ad-award-top">
+                        {% if award.icon == 'trophy' %}
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                        {% elif award.icon == 'star' %}
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        {% elif award.icon == 'book' %}
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        {% elif award.icon == 'globe' %}
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        {% else %}
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                        {% endif %}
+                        {% if award.year %}<span class="ad-award-year">{{ award.year|stringformat:"d" }}</span>{% endif %}
+                    </div>
+                    <h3>{{ award.title }}</h3>
+                    {% if award.description %}<p>{{ award.description }}</p>{% endif %}
+                </article>
+            </li>
+            {% endfor %}
+        </ul>
+
+    </div>
+</section>
+{% endif %}
+
+<section class="author-hub">
+    <div class="container-fluid">
+
+        <div class="production-section" style="background-image:url('{% static 'images/image29.png' %}');">
+            <div class="production-overlay"></div>
+            <div class="production-content">
+
+                <!-- Heading -->
+                <h2 class="production-title">Ready to Turn Your Story Into a Bestselling Children’s Book?</h2>
+                <!-- Description -->
+                <p class="production-description">
+                    Send us your manuscript idea, draft, or concept for a free creative consultation, style guidance, and a transparent project quote.
+                </p>
+
+                <a href="#" class="btn production-btn production-btn-hug">
+                    Schedule a Creative Call
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<script src="{% static 'js/book-share.js' %}" defer></script>
+
+{% endblock %}

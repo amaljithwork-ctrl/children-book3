@@ -1,0 +1,30 @@
+{% load static %}
+<article class="card blog-card h-100">
+    <div class="blog-card-cover">
+        <img src="{{ post.cover.url }}" class="card-img blog-card-img" alt=""
+             width="{{ post.cover_width }}" height="{{ post.cover_height }}"
+             loading="lazy" decoding="async">
+    </div>
+
+    <div class="card-body">
+        {% if post.category %}
+        <div class="service-pill">
+            <span class="pill-text">{{ post.category.name }}</span>
+        </div>
+        {% endif %}
+        <h3 class="blog-card-title">
+            <a href="{{ post.get_absolute_url }}" class="blog-link stretched-link">{{ post.title }}</a>
+        </h3>
+        <p class="blog-card-description">{{ post.card_excerpt|truncatewords:20 }}</p>
+    </div>
+
+    <div class="card-footer bg-transparent border-0 p-3">
+        <div class="blog-meta">
+            <span class="blog-date">
+                <img src="{% static 'icons/solar_calendar-linear.png' %}" alt="">
+                {{ post.published_on|date:"F j, Y" }}
+            </span>
+            {% include "partials/blog_byline.html" %}
+        </div>
+    </div>
+</article>

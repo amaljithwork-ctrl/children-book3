@@ -1,0 +1,81 @@
+{% load static %}
+
+<header class="main-header">
+
+    <nav class="navbar navbar-expand-lg">
+
+        <div class="container">
+
+            <!-- Logo -->
+            <a class="navbar-brand" href="/">
+                <img src="{% static 'images/logo.png' %}" alt="Children Books">
+            </a>
+
+            <!-- Mobile Toggle -->
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarNav">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+
+                <ul class="navbar-nav">
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{% url 'childapp:home' %}">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'childapp:about' %}">About</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'childapp:services' %}">Services</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'childapp:books' %}">Books</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'childapp:authors' %}">Authors</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'childapp:comics' %}">Comics</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'childapp:blog' %}">Blog</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'childapp:contact' %}">Contact</a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <div class="navbar-actions d-none d-lg-flex">
+
+                <a href="#" class="btn contact-btn">
+                    Contact Us
+                    <img src="{% static 'icons/tabler_arrow-up-white.png' %}">
+                </a>
+
+                <button class="menu-btn">
+                    <img src="{% static 'icons/tabler_menu-3.png' %}">
+                </button>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+</header>

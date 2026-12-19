@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Comics — Children Book {% endblock %}
+
+
+{% block content %}
+
+<section class="books-hero">
+    <div class="container">
+        <div class="row align-items-center g-5">
+
+            <!-- Left: text and search -->
+            <div class="col-12 col-lg-6">
+
+                <div class="hero-badge page-hero-badge">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/>
+                    </svg>
+                    <span>Comics &amp; Graphic Novels</span>
+                </div>
+
+                <h1 class="hero-title page-hero-title">
+                    Explore Our Comics &amp; Graphic Novels
+                </h1>
+
+                <p class="hero-description">
+                    Action-Packed Adventures, Laugh-Out-Loud Series And Bold Visual Storytelling,
+                    Drawn By Our Award-Winning Artists. Pick A Comic And Dive Straight Into The Story.
+                </p>
+
+                <!-- Searches the comics by title or author -->
+                <form class="books-search" action="" method="get" role="search">
+                    <label class="visually-hidden" for="comicSearch">Search comics</label>
+                    <input type="search" id="comicSearch" name="q" value="{{ q }}"
+                           placeholder="Search comics by title or author..." autocomplete="off">
+                    <button type="submit" class="btn hero-btn-primary">
+                        Search
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"/>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                    </button>
+                </form>
+
+            </div>
+
+            <!-- Right: fanned covers of the first three comics (decorative) -->
+            <div class="col-12 col-lg-6">
+                {% if fan_books %}
+                <div class="books-fan" aria-hidden="true">
+                    <figure class="fan-card fan-left">
+                        <img src="{{ fan_books.1.cover.url }}" alt="" width="400" height="440">
+                    </figure>
+                    <figure class="fan-card fan-right">
+                        <img src="{{ fan_books.2.cover.url }}" alt="" width="400" height="440">
+                    </figure>
+                    <figure class="fan-card fan-center">
+                        <img src="{{ fan_books.0.cover.url }}" alt="" width="400" height="440" fetchpriority="high">
+                    </figure>
+                </div>
+                {% endif %}
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ===== Comics grid with page numbers ===== -->
+<section class="cat-section">
+    <div class="container">
+
+        <div class="services-header">
+            <span class="service-pill">Comic Collection</span>
+            <h2 class="section-title cat-title">Our Comics</h2>
+        </div>
+
+        <!-- Page-number links jump back to this spot -->
+        <div id="comics" class="cat-results">
+            {% include "partials/comic_results.html" %}
+        </div>
+
+    </div>
+</section>
+
+
+<section class="author-hub">
+    <div class="container-fluid">
+
+        <div class="production-section" style="background-image:url('{% static 'images/image29.png' %}');">
+            <div class="production-overlay"></div>
+            <div class="production-content">
+
+                <!-- Heading -->
+                <h2 class="production-title">Ready to Turn Your Story Into a Bestselling Children’s Book?</h2>
+                <!-- Description -->
+                <p class="production-description">
+                    Send us your manuscript idea, draft, or concept for a free creative consultation, style guidance, and a transparent project quote.
+                </p>
+
+                <a href="{% url 'childapp:contact' %}" class="btn production-btn production-btn-hug">
+                    Schedule a Creative Call
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

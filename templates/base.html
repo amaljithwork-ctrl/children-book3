@@ -1,0 +1,207 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/x-icon" href="{% static 'icons/favicon.ico' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/custom-cursor.css' %}">
+
+    <title>
+      {% if post and post.meta_title %}
+          {{ post.meta_title }}
+
+      {% elif book and book.meta_title %}
+          {{ book.meta_title }}
+
+      {% elif seo and seo.meta_title %}
+          {{ seo.meta_title }}
+
+      {% else %}
+          Children Books by Prayan Animations
+      {% endif %}
+    </title>
+
+
+    {% if seo %}
+
+    <meta name="description" content="{{ seo.meta_description }}">
+    <meta name="robots" content="{{ seo.robots }}">
+
+    <link rel="canonical"
+          href="{% if seo.canonical_url %}{{ seo.canonical_url }}{% else %}{{ request.build_absolute_uri }}{% endif %}">
+
+
+    {% elif post %}
+
+    {% if post.meta_description %}
+    <meta name="description" content="{{ post.meta_description }}">
+    {% endif %}
+
+    <meta name="robots" content="{{ post.robots }}">
+
+    <link rel="canonical"
+          href="{% if post.canonical_url %}{{ post.canonical_url }}{% else %}{{ request.build_absolute_uri }}{% endif %}">
+
+
+    {% elif book %}
+
+    {% if book.meta_description %}
+    <meta name="description" content="{{ book.meta_description }}">
+    {% endif %}
+
+    <meta name="robots" content="{{ book.robots }}">
+
+    <link rel="canonical"
+          href="{% if book.canonical_url %}{{ book.canonical_url }}{% else %}{{ request.build_absolute_uri }}{% endif %}">
+
+
+    {% endif %}
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    {% if post %}
+
+    <meta property="og:title"
+          content="{% if post.og_title %}{{ post.og_title }}{% else %}{{ post.title }}{% endif %}">
+
+    <meta property="og:description"
+          content="{% if post.og_description %}{{ post.og_description }}{% else %}{{ post.meta_description }}{% endif %}">
+
+    {% if post.og_image %}
+    <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ post.og_image.url }}">
+    {% elif post.cover %}
+    <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ post.cover.url }}">
+    {% endif %}
+
+
+    {% elif book %}
+
+    <meta property="og:title"
+          content="{% if book.og_title %}{{ book.og_title }}{% else %}{{ book.title }}{% endif %}">
+
+    <meta property="og:description"
+          content="{% if book.og_description %}{{ book.og_description }}{% else %}{{ book.meta_description }}{% endif %}">
+
+    {% if book.og_image %}
+    <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ book.og_image.url }}">
+    {% elif book.cover %}
+    <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ book.cover.url }}">
+    {% endif %}
+
+
+    {% elif seo %}
+
+    <meta property="og:title" content="{{ seo.og_title }}">
+    <meta property="og:description" content="{{ seo.og_description }}">
+
+    {% if seo.og_image %}
+    <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ seo.og_image.url }}">
+    {% endif %}
+
+    {% endif %}
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+
+    {% if post %}
+
+    <meta name="twitter:title" content="{{ post.meta_title|default:post.title }}">
+    <meta name="twitter:description" content="{{ post.meta_description }}">
+
+    {% if post.og_image %}
+    <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{{ post.og_image.url }}">
+    {% endif %}
+
+
+    {% elif book %}
+
+    <meta name="twitter:title" content="{{ book.meta_title|default:book.title }}">
+    <meta name="twitter:description" content="{{ book.meta_description }}">
+
+    {% if book.og_image %}
+    <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{{ book.og_image.url }}">
+    {% elif book.cover %}
+    <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{{ book.cover.url }}">
+    {% endif %}
+
+
+    {% elif seo %}
+
+    <meta name="twitter:title" content="{{ seo.meta_title }}">
+    <meta name="twitter:description" content="{{ seo.meta_description }}">
+
+    {% if seo.og_image %}
+    <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{{ seo.og_image.url }}">
+    {% endif %}
+
+    {% endif %}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+    {% if post and post.schema_json %}
+
+    <script type="application/ld+json">
+    {{ post.schema_json|safe }}
+    </script>
+
+
+    {% elif book and book.schema_json %}
+
+    <script type="application/ld+json">
+    {{ book.schema_json|safe }}
+    </script>
+
+
+    {% elif seo and seo.schema_json %}
+
+    <script type="application/ld+json">
+    {{ seo.schema_json|safe }}
+    </script>
+
+    {% endif %}
+
+  </head>
+  <body>
+
+    <div class="overflow-hidden">
+
+      {% include "navbar.html" %}
+
+      {% block content %}
+      {% endblock %}
+
+      {% include "footer.html" %}
+
+    </div>
+
+
+  {% include "partials/video_modal.html" %}
+
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js" integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y" crossorigin="anonymous"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <script src="{% static 'js/script.js' %}"></script>
+  <script src="{% static 'js/gradientAnimation.js' %}"></script>
+  <script src="{% static 'js/testimonialAnimation.js' %}"></script>
+  <script src="{% static 'js/bookSwiper.js' %}"></script>
+  <script src="{% static 'js/counter.js' %}"></script>
+  <script src="{% static 'js/capabilities.js' %}"></script>
+  <script src="{% static 'js/video-slider.js' %}"></script>
+  <script src="{% static 'js/video-modal.js' %}" defer></script>
+  <script src="{% static 'js/pause-offscreen.js' %}" defer></script>
+  <script src="{% static 'js/cursor.js' %}" defer></script>
+  <script src="{% static 'js/book-filters.js' %}" defer></script>
+
+  </body>
+</html>

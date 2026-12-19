@@ -1,0 +1,26 @@
+{% load static %}
+<article class="testimonial-card">
+
+    {% if item.book_image %}
+    <div class="testimonial-image">
+        <img src="{{ item.book_image.url }}" alt="" loading="lazy" decoding="async">
+    </div>
+    {% endif %}
+
+    <div class="testimonial-content">
+        <div class="testimonial-user">
+            {% if item.photo %}
+            <img src="{{ item.photo.url }}" alt="" loading="lazy" decoding="async">
+            {% else %}
+            <span class="testimonial-initial" aria-hidden="true">{{ item.name|slice:":1" }}</span>
+            {% endif %}
+            <div>
+                <div class="testimonial-name">{{ item.name }}</div>
+                <span class="star-rating" style="--rating: {{ item.rating_percent }}%" role="img" aria-label="Rated {{ item.rating }} out of 5"></span>
+            </div>
+        </div>
+        <p>{{ item.text }}</p>
+    </div>
+    <span class="quote" aria-hidden="true">”</span>
+
+</article>

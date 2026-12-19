@@ -1,0 +1,51 @@
+{% load static %}
+<div hidden data-total="{{ page_obj.paginator.count }}"></div>
+
+{% if page_obj %}
+<div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 auth-grid">
+    {% for author in page_obj %}
+    <div class="col">
+        <article class="auth-card">
+            <div class="auth-photo">
+                {% if author.photo %}
+                <img src="{{ author.photo.url }}" alt="{{ author.name }}"
+                     width="{{ author.photo_width }}" height="{{ author.photo_height }}"
+                     loading="lazy" decoding="async">
+                {% else %}
+                <span class="auth-initial" aria-hidden="true">{{ author.name|slice:":1" }}</span>
+                {% endif %}
+            </div>
+            <div class="auth-body">
+                <h3 class="auth-name">{{ author.name }}</h3>
+                {% if author.role %}
+                <p class="auth-role">{{ author.role }}</p>
+                {% endif %}
+                <a href="{{ author.get_absolute_url }}" class="btn hero-btn-primary auth-btn">
+                    Start my book
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+            </div>
+        </article>
+    </div>
+    {% endfor %}
+</div>
+
+{% if page_obj.has_other_pages %}
+<nav class="cat-pager" aria-label="Author pages">
+    {% if page_obj.has_previous %}
+    <a class="cat-pager-link" rel="prev" href="?{% if querystring %}{{ querystring }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">Previous</a>
+    {% endif %}
+    <span class="cat-pager-info">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}
+    <a class="cat-pager-link" rel="next" href="?{% if querystring %}{{ querystring }}&amp;{% endif %}page={{ page_obj.next_page_number }}">Next</a>
+    {% endif %}
+</nav>
+{% endif %}
+
+{% else %}
+<div class="cat-empty">
+    <h3>No authors match your search</h3>
+    <p>Try a different name, role or language.</p>
+    <a href="?" class="btn hero-btn-secondary" data-author-reset>Reset All</a>
+</div>
+{% endif %}

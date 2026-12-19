@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Books — Children Book {% endblock %}
+
+
+{% block content %}
+
+<section class="books-hero">
+    <div class="container">
+        <div class="row align-items-center g-5">
+
+            <!-- Left: text and search -->
+            <div class="col-12 col-lg-6">
+
+                <div class="hero-badge page-hero-badge">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/>
+                    </svg>
+                    <span>Children's &amp; Illustrated Books Catalog</span>
+                </div>
+
+                <h1 class="hero-title page-hero-title">
+                    Our children’s book illustration portfolio
+                </h1>
+
+                <p class="hero-description">
+                    These are some of the many books our team has illustrated, and each one started as an author’s idea and a few lines about a character. Filter by style to find a look close to the one in your head, then open a book to see its inside pages and how it was made. Books written under NDA are never shown here, so yours stays private if you want it to.
+                </p>
+
+                <!-- Submits to this same page as ?q=... (the filtering comes later) -->
+                <form class="books-search" action="" method="get" role="search">
+                    <label class="visually-hidden" for="bookSearch">Search books</label>
+                    <input type="search" id="bookSearch" name="q" value="{{ request.GET.q }}"
+                           placeholder="Search by title, authors..." autocomplete="off">
+                    <button type="submit" class="btn hero-btn-primary">
+                        Search
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"/>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                    </button>
+                </form>
+
+            </div>
+
+            <!-- Right: fanned book covers (decorative) -->
+            <div class="col-12 col-lg-6">
+                {% if fan_books %}
+                <div class="books-fan" aria-hidden="true">
+                    <figure class="fan-card fan-left">
+                        <img src="{{ fan_books.1.cover.url }}" alt="" width="400" height="440" loading="lazy" decoding="async">
+                    </figure>
+                    <figure class="fan-card fan-right">
+                        <img src="{{ fan_books.2.cover.url }}" alt="" width="400" height="440" loading="lazy" decoding="async">
+                    </figure>
+                    <figure class="fan-card fan-center">
+                        <img src="{{ fan_books.0.cover.url }}" alt="" width="400" height="440" loading="lazy" decoding="async">
+                    </figure>
+                </div>
+                {% endif %}
+            </div>
+
+        </div>
+    </div>
+
+
+</section>
+
+
+<!-- ===== Our collections: filters and book grid (paste before the closing block tag in books.html) ===== -->
+<section class="cat-section">
+    <div class="container">
+
+        <div class="services-header">
+            <span class="service-pill">Book Category Explorer</span>
+            <h2 class="section-title cat-title">Our Collections</h2>
+        </div>
+
+        <div class="row g-4 g-xl-5">
+
+            <!-- ===== Filters ===== -->
+            <aside class="col-12 col-lg-3" aria-label="Book filters">
+
+                <!-- Phones and tablets: the filters open and close with this button -->
+                <button type="button" class="filter-toggle d-lg-none"
+                        data-bs-toggle="collapse" data-bs-target="#filterPanel"
+                        aria-expanded="false" aria-controls="filterPanel">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                    Filters
+                </button>
+
+                <form class="filter-card collapse d-lg-block" id="filterPanel" action="" method="get" data-filter-form>
+
+                    {% if q %}<input type="hidden" name="q" value="{{ q }}">{% endif %}
+
+                    <div class="filter-head">
+                        <h3 class="filter-title">Filters</h3>
+                        <a href="?" class="filter-reset" data-book-reset>Reset All</a>
+                    </div>
+
+                    <fieldset class="filter-group">
+                        <legend class="filter-label">Categories</legend>
+                        <label class="filter-check">
+                            <input type="checkbox" name="category" value="all"{% if not selected_categories %} checked{% endif %}>
+                            <span>All Categories</span>
+                        </label>
+                        {% for category in categories %}
+                        <label class="filter-check">
+                            <input type="checkbox" name="category" value="{{ category.slug }}"{% if category.slug in selected_categories %} checked{% endif %}>
+                            <span>{{ category.name }}</span>
+                        </label>
+                        {% endfor %}
+                    </fieldset>
+
+                    <fieldset class="filter-group">
+                        <legend class="filter-label">Age Group</legend>
+                        <div class="filter-chips">
+                            {% for value, label in age_choices %}
+                            <label class="filter-chip">
+                                <input type="checkbox" name="age" value="{{ value }}"{% if value in selected_ages %} checked{% endif %}>
+                                <span>{{ label }}</span>
+                            </label>
+                            {% endfor %}
+                        </div>
+                    </fieldset>
+
+                    <div class="filter-group">
+                        <label class="filter-label" for="filterAuthor">Author</label>
+                        <input type="text" class="filter-input filter-author" id="filterAuthor" name="author"
+                               value="{{ author }}" list="authorList" placeholder="Search by title, authors..." autocomplete="off">
+                        <datalist id="authorList">
+                            {% for name in authors %}<option value="{{ name }}"></option>{% endfor %}
+                        </datalist>
+                    </div>
+
+                    <fieldset class="filter-group">
+                        <legend class="filter-label">Price Range</legend>
+                        <div class="filter-price">
+                            <input type="number" class="filter-input" name="price_min" value="{{ price_min }}"
+                                   min="0" inputmode="numeric" placeholder="Min" aria-label="Minimum price">
+                            <span aria-hidden="true">-</span>
+                            <input type="number" class="filter-input" name="price_max" value="{{ price_max }}"
+                                   min="0" inputmode="numeric" placeholder="Max" aria-label="Maximum price">
+                        </div>
+                    </fieldset>
+
+                    <button type="submit" class="btn hero-btn-primary filter-apply">
+                        Apply Filter
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                    </button>
+
+                </form>
+            </aside>
+
+            <!-- ===== Book grid (the same partial is also sent back by the AJAX request) ===== -->
+            <div class="col-12 col-lg-9">
+                <p class="visually-hidden" role="status" data-book-status></p>
+                <div class="cat-results" id="bookResults" data-book-results aria-busy="false">
+                    {% include "partials/book_results.html" %}
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<section class="author-hub">
+    <div class="container-fluid">
+
+        <div class="production-section" style="background-image:url('{% static 'images/books-newsletter.webp' %}');">
+            <div class="production-overlay"></div>
+            <div class="production-content">
+
+                <!-- Heading -->
+                <h2 class="production-title">Ready to Turn Your Story Into a Bestselling Children’s Book?</h2>
+                <!-- Description -->
+                <p class="production-description">
+                    Send us your manuscript idea, draft, or concept for a free creative consultation, style guidance, and a transparent project quote.
+                </p>
+
+                <a href="#" class="btn production-btn production-btn-hug">
+                    Schedule a Creative Call
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

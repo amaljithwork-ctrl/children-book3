@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Awards — Children Book {% endblock %}
+
+
+{% block content %}
+
+<!-- ===== Hero with the figures ===== -->
+<section class="aw-hero">
+    <div class="container">
+
+        <div class="services-header aw-header">
+            <div class="service-pill">
+                <img class="aw-pill-icon" src="{% static 'icons/fluent-emoji-flat_trophy.png' %}" alt="">
+                <span class="pill-text">Literary Excellence &amp; Studio Accolades</span>
+            </div>
+
+            <h1 class="section-title aw-title">Our children’s book illustration awards</h1>
+
+            <p class="section-subtitle center-text aw-lead mt-2">
+                Stories brought to life and honoured along the way. We’re proud to see our team’s work recognised. Discover the award-winning books and the illustrations behind them.
+            </p>
+        </div>
+
+        {% if stats %}
+        <ul class="row row-cols-2 row-cols-md-4 g-3 list-unstyled justify-content-center aw-stats">
+            {% for stat in stats %}
+            <li class="col">
+                <div class="aw-stat">
+                    <strong class="aw-stat-value aw-stat--{{ stat.color }}">{{ stat.value }}</strong>
+                    <span class="aw-stat-label">{{ stat.label }}</span>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+
+    </div>
+</section>
+
+
+<!-- ===== Emblems ===== -->
+<section class="aw-emblems">
+    <div class="container">
+
+        <div class="services-header aw-header">
+            <div class="service-pill">
+                <span class="pill-text">Official Standards Of Excellence</span>
+            </div>
+
+            <h2 class="section-title aw-title">The Emblem Our Books Proudly Wears</h2>
+
+            <p class="section-subtitle center-text aw-lead mt-2">
+                Every illustrated story undergoes intense visual polish, ethical messaging, and typography balance to satisfy rigorous judging criteria.
+            </p>
+        </div>
+
+        {% if emblems %}
+        <ul class="row row-cols-1 row-cols-sm-2 row-cols-lg-5 g-3 list-unstyled justify-content-center aw-grid">
+            {% for emblem in emblems %}
+            <li class="col">
+                <article class="aw-card aw-card--{{ emblem.color }}">
+
+                    <div class="aw-badge">
+                        {% if emblem.image %}
+                        <img src="{{ emblem.image.url }}" alt=""
+                             width="{{ emblem.image_width }}" height="{{ emblem.image_height }}"
+                             loading="lazy" decoding="async">
+                        {% else %}
+                        <span class="aw-badge-fallback" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                        </span>
+                        {% endif %}
+                    </div>
+
+                    <h3 class="aw-card-title">{{ emblem.title }}</h3>
+                    {% if emblem.subtitle %}<p class="aw-card-sub">{{ emblem.subtitle }}</p>{% endif %}
+                    {% if emblem.description %}<p class="aw-card-text">{{ emblem.description }}</p>{% endif %}
+
+                </article>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="aw-empty">Our awards and emblems will be added soon.</p>
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}

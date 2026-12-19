@@ -1,0 +1,388 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Services — Children Book {% endblock %}
+
+
+{% block content %}
+
+<section class="svc-hero">
+    <div class="container">
+
+        <!-- ===== Hero ===== -->
+        <div class="row align-items-center g-5">
+
+            <div class="col-12 col-lg-7">
+
+                <div class="hero-badge page-hero-badge">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/>
+                    </svg>
+                    <span>Award Winning Story Atelier</span>
+                </div>
+
+                <h1 class="hero-title page-hero-title">
+                     Children’s book illustration services, from first sketch to finished book
+                </h1>
+
+                <p class="hero-description">
+                    Hire children’s book illustrators who work as one studio team, not a chain of freelancers. Whether it’s your first picture book or the next in a series, our children’s book illustration services cover character design, full-page illustrations and spreads, cover design, layout and print-ready files for Amazon KDP or any printer, and, when you’re ready to launch, animated book trailers. More than 500 books since 2012, rated 4.8 on Google.
+                </p>
+
+                <div class="hero-buttons mt-4">
+                    <a href="#" class="btn hero-btn-primary">
+                        Get my free book quote
+                        <img src="{% static 'icons/andrsrxn_paint-board.png' %}">
+                    </a>
+
+                    <a href="#" class="btn hero-btn-secondary">
+                        <img src="{% static 'icons/codicon_mail-read.png' %}">
+                        See how it works
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- Featured release -->
+            <div class="col-12 col-lg-5">
+                <div class="svc-feature">
+                    <figure class="svc-feature-media">
+                        <img src="{% static 'images/service-hero.webp' %}"
+                             alt="The Boy Who Befriended the Moon"
+                             width="600" height="660" fetchpriority="high" decoding="async">
+                        <figcaption class="svc-feature-label">
+                            <span>Featured Release</span>
+                            <strong>The Boy Who Befriended the Moon</strong>
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ===== Service cards ===== -->
+        <div class="row g-4 svc-cards">
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <a href="#" class="svc-card">
+                    <span class="svc-ico svc-ico-blue">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                        </svg>
+                    </span>
+                    <h3 class="svc-card-title">Children's Books</h3>
+                    <p class="svc-card-text">
+                        Vibrant Character Designs, Whimsical Full-Bleed Spreads, And Bedtime
+                        Picture Book Illustration Crafted To Engage Curious Young Minds.
+                    </p>
+                    <span class="svc-card-foot">
+                        <span class="svc-tag">Ages 0-10 Years</span>
+                        <span class="svc-arrow" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </span>
+                    </span>
+                </a>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <a href="#" class="svc-card">
+                    <span class="svc-ico svc-ico-amber">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="4" width="4" height="16" rx="1"/>
+                            <rect x="9" y="4" width="4" height="16" rx="1"/>
+                            <rect x="15" y="5" width="4" height="15" rx="1" transform="rotate(-14 17 12.5)"/>
+                        </svg>
+                    </span>
+                    <h3 class="svc-card-title">Comic &amp; Graphic Novels</h3>
+                    <p class="svc-card-text">
+                        Dynamic Paneling, Narrative Pacing, Expressive Lettering, And Bold Graphic
+                        Novel Artistry Tailored For Early Readers And Middle Grades.
+                    </p>
+                    <span class="svc-card-foot">
+                        <span class="svc-tag">Serialized &amp; Graphic</span>
+                        <span class="svc-arrow" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </span>
+                    </span>
+                </a>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <a href="#" class="svc-card">
+                    <span class="svc-ico svc-ico-violet">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                        </svg>
+                    </span>
+                    <h3 class="svc-card-title">Audio Books</h3>
+                    <p class="svc-card-text">
+                        Immersive Voice Acting, Custom Sound Design, Ambient Soundtracks, And
+                        Read-Along Sync Engineered For Audible And Interactive EBooks.
+                    </p>
+                    <span class="svc-card-foot">
+                        <span class="svc-tag">Audiobooks &amp; Apps</span>
+                        <span class="svc-arrow" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </span>
+                    </span>
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ===== Full-cycle production process ===== -->
+<section class="proc-section">
+    <div class="container">
+
+        <div class="services-header">
+            <span class="service-pill">Full-Cycle Production</span>
+            <h2 class="section-title proc-title">We Support Every Stage Of The Book Development Process.</h2>
+            <p class="section-subtitle center-text proc-sub mt-3">
+                From Initial Manuscript Polishing To Amazon KDP And Global Bookstore Distribution,
+                Our Specialized Team Manages Each Milestone With Meticulous Care And Studio-Grade Artistry.
+            </p>
+        </div>
+
+        <!-- justify-content-center centres the last row (2 cards) like the design -->
+        <div class="row g-3 justify-content-center proc-grid">
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <article class="proc-card">
+                    <img src="{% static 'images/1221.png' %}" alt="" width="600" height="450" loading="lazy" decoding="async">
+                    <span class="proc-num">01</span>
+                    <div class="proc-body">
+                        <h3 class="proc-card-title">Script &amp; Editing</h3>
+                        <p class="proc-card-text">
+                            Vibrant Character Designs, Whimsical Full-Bleed Spreads, And Bedtime Picture Book
+                            Illustration Crafted To Engage Curious Young Minds.
+                        </p>
+                        <p class="proc-foot">Manuscript Polish</p>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <article class="proc-card">
+                    <img src="{% static 'images/1222.png' %}" alt="" width="600" height="450" loading="lazy" decoding="async">
+                    <span class="proc-num">02</span>
+                    <div class="proc-body">
+                        <h3 class="proc-card-title">Illustration</h3>
+                        <p class="proc-card-text">
+                            Character Turnarounds, Color Scripts, Emotional Pacing, Cover Artwork,
+                            And Full-Bleed Double Spreads.
+                        </p>
+                        <p class="proc-foot">Visual Universe</p>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <article class="proc-card">
+                    <img src="{% static 'images/1223.png' %}" alt="" width="600" height="450" loading="lazy" decoding="async">
+                    <span class="proc-num">03</span>
+                    <div class="proc-body">
+                        <h3 class="proc-card-title">Formatting &amp; Typesetting</h3>
+                        <p class="proc-card-text">
+                            Print-Ready CMYK Files With Bleed Margins, Barcode Embedding,
+                            And Flawless Kindle/EPub Conversion.
+                        </p>
+                        <p class="proc-foot">Pre-Press Ready</p>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <article class="proc-card">
+                    <img src="{% static 'images/1224.png' %}" alt="" width="600" height="450" loading="lazy" decoding="async">
+                    <span class="proc-num">04</span>
+                    <div class="proc-body">
+                        <h3 class="proc-card-title">Audio &amp; Narration</h3>
+                        <p class="proc-card-text">
+                            Curated Voice-Over Artists, Audio Engineering, Original Background Scores,
+                            And Sound Effects Master Track.
+                        </p>
+                        <p class="proc-foot">Audible Mastered</p>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <article class="proc-card">
+                    <img src="{% static 'images/1225.png' %}" alt="" width="600" height="450" loading="lazy" decoding="async">
+                    <span class="proc-num">05</span>
+                    <div class="proc-body">
+                        <h3 class="proc-card-title">Marketing &amp; KDP</h3>
+                        <p class="proc-card-text">
+                            Amazon KDP Onboarding, IngramSpark Setups, A+ Content Mockups,
+                            And Launch Campaign Assets.
+                        </p>
+                        <p class="proc-foot">Global Distribution</p>
+                    </div>
+                </article>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ===== The creative journey ===== -->
+<section class="journey-section">
+    <div class="container">
+
+        <div class="services-header">
+            <span class="service-pill">Step-by-step process</span>
+            <h2 class="section-title"> How your book comes together, and what you do at each step</h2>
+            <p class="section-subtitle center-text journey-sub mt-3 d-none">
+                A Transparent 4-Step Creative Pipeline That Guarantees Your Story Shines Without Creative Stress.
+            </p>
+        </div>
+
+        <ol class="row g-3 g-lg-4 list-unstyled justify-content-center journey-grid">
+
+            <li class="col-12 col-sm-6 col-lg-3">
+                <article class="step-card">
+                    <span class="step-num step-num-blue">01</span>
+                    <h3 class="step-title">Tell us about your book</h3>
+                    <p class="step-text">
+                        Send your manuscript or a summary. We sign an NDA so your story stays private, then send a quote and schedule.
+                    </p>
+                    <p class="step-time">You do: fill in one form.</p>
+                </article>
+            </li>
+
+            <li class="col-12 col-sm-6 col-lg-3">
+                <article class="step-card">
+                    <span class="step-num step-num-violet">02</span>
+                    <h3 class="step-title">See a test illustration</h3>
+                    <p class="step-text">
+                        Before you sign, order a paid test illustration of one scene.
+                    </p>
+                    <p class="step-time">You do: decide if you love it.</p>
+                </article>
+            </li>
+
+            <li class="col-12 col-sm-6 col-lg-3">
+                <article class="step-card">
+                    <span class="step-num step-num-amber">03</span>
+                    <h3 class="step-title">Start the project</h3>
+                    <p class="step-text">
+                        You sign and pay the first 30%. A project manager becomes your single point of contact.
+                    </p>
+                    <p class="step-time">You do: say hello to your project manager.</p>
+                </article>
+            </li>
+
+            <li class="col-12 col-sm-6 col-lg-3">
+                <article class="step-card">
+                    <span class="step-num step-num-green">04</span>
+                    <h3 class="step-title">Approve your characters</h3>
+                    <p class="step-text">
+                        Our character designers sketch your main characters until they feel right.
+                    </p>
+                    <p class="step-time">You do: give feedback until they do.</p>
+                </article>
+            </li>
+
+            <li class="col-12 col-sm-6 col-lg-3">
+                <article class="step-card">
+                    <span class="step-num step-num-blue">05</span>
+                    <h3 class="step-title">Approve rough sketches</h3>
+                    <p class="step-text">
+                        We sketch every spread so you can check the story flow before color. The second 30% is due on approval.
+                    </p>
+                    <p class="step-time">You do: check the story reads the way you hear it.</p>
+                </article>
+            </li>
+
+            <li class="col-12 col-sm-6 col-lg-3">
+                <article class="step-card">
+                    <span class="step-num step-num-violet">06</span>
+                    <h3 class="step-title">Watch the color come in</h3>
+                    <p class="step-text">
+                        Illustrators and colorists finish each page and the art director reviews them. The third 30% is due when coloring is complete.
+                    </p>
+                    <p class="step-time">You do: enjoy this part.</p>
+                </article>
+            </li>
+
+            <li class="col-12 col-sm-6 col-lg-3">
+                <article class="step-card">
+                    <span class="step-num step-num-amber">07</span>
+                    <h3 class="step-title">Layout, cover and final files</h3>
+                    <p class="step-text">
+                        Text goes on the pages, the cover is designed, and you receive the final and source files with the last 10%.
+                    </p>
+                    <p class="step-time">You do: send the files to your printer.</p>
+                </article>
+            </li>
+
+        </ol>
+
+    </div>
+</section>
+
+
+<!-- ===== FAQ (blue gradient background, questions come from the admin) ===== -->
+{% if faqs %}
+<section class="faq-gradient">
+    <div class="container">
+
+        <div class="faq-main-container">
+            <div class="services-header">
+                <!-- Pill Badge -->
+                <div class="service-pill">
+                    <span class="pill-text">Got Questions?</span>
+                </div>
+
+                <h2 class="section-title">Frequently Asked Questions</h2>
+
+                <p class="section-subtitle center-text mt-2">
+                    The four questions that decide most bookings, answered in full:
+                </p>
+            </div>
+
+            <div class="faq-container mx-auto">
+
+                <div class="accordion accordion-flush" id="svcFaqAccordion">
+                    {% include "partials/faq_accordion.html" with accordion_id="svcFaqAccordion" first_open=True %}
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+{% endif %}
+
+<section class="author-hub">
+    <div class="container-fluid">
+
+        <div class="production-section" style="background-image:url('{% static 'images/author-hub-service.webp' %}');">
+            <div class="production-overlay"></div>
+            <div class="production-content">
+
+                <!-- Heading -->
+                <h2 class="production-title">Ready to Turn Your Story Into a Bestselling Children’s Book?</h2>
+                <!-- Description -->
+                <p class="production-description">
+                    Send us your manuscript idea, draft, or concept for a free creative consultation, style guidance, and a transparent project quote.
+                </p>
+
+                <a href="#" class="btn production-btn production-btn-hug">
+                    Schedule a Creative Call
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

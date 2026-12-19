@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}FAQ — Children Book {% endblock %}
+
+
+{% block content %}
+
+<section class="faq-page">
+    <div class="container">
+
+        <div class="services-header">
+            <!-- Pill Badge -->
+            <div class="service-pill">
+                <span class="pill-text">Got Questions?</span>
+            </div>
+
+            <h1 class="section-title faq-page-title">Frequently Asked Questions</h1>
+
+            <p class="section-subtitle center-text mt-2">
+                Everything you need to know about partnering with our award-winning studio, submitting your children's book drafts, and bringing your animated characters to life.
+            </p>
+        </div>
+
+        <div class="faq-container mx-auto">
+            {% if faqs %}
+            <div class="accordion accordion-flush" id="faqPageAccordion">
+                {% include "partials/faq_accordion.html" with accordion_id="faqPageAccordion" first_open=True %}
+            </div>
+            {% else %}
+            <p class="faq-page-empty">Our questions and answers will be added soon.</p>
+            {% endif %}
+        </div>
+
+    </div>
+</section>
+
+<section class="author-hub">
+    <div class="container-fluid">
+
+        <div class="production-section" style="background-image:url('{% static 'images/image29.png' %}');">
+            <div class="production-overlay"></div>
+            <div class="production-content">
+
+                <!-- Heading -->
+                <h2 class="production-title">Ready to Turn Your Story Into a Bestselling Children’s Book?</h2>
+                <!-- Description -->
+                <p class="production-description">
+                    Send us your manuscript idea, draft, or concept for a free creative consultation, style guidance, and a transparent project quote.
+                </p>
+
+                <a href="#" class="btn production-btn production-btn-hug">
+                    Schedule a Creative Call
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

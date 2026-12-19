@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+{{ post.meta_title|default:post.title }} — Children Books
+{% endblock %}
+
+
+{% block content %}
+
+<!-- ===== Tall header: everything is centred inside it ===== -->
+<header class="bp-hero">
+    <div class="container">
+        <div class="bp-head">
+
+            {% if not post.is_published %}
+            <p class="bp-draft">Draft preview: only staff can see this article.</p>
+            {% endif %}
+
+            <a class="bp-back" href="{% url 'childapp:blog' %}">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                All articles
+            </a>
+
+            {% if post.category %}
+            <div class="service-pill">
+                <span class="pill-text">{{ post.category.name }}</span>
+            </div>
+            {% endif %}
+
+            <h1 class="bp-title">{{ post.title }}</h1>
+
+            <div class="blog-meta bp-meta">
+                {% include "partials/blog_byline.html" %}
+                <span class="blog-date">
+                    <img src="{% static 'icons/solar_calendar-linear.png' %}" alt="">
+                    {{ post.published_on|date:"F j, Y" }}
+                </span>
+                <span class="blog-time">
+                    <img src="{% static 'icons/iconamoon_clock-light.png' %}" alt="">
+                    {{ post.read_minutes }} min read
+                </span>
+            </div>
+
+        </div>
+    </div>
+</header>
+
+
+<!-- ===== Article (8 columns) and recent blogs (4 columns) ===== -->
+<section class="bp-body">
+    <div class="container">
+        <div class="row g-4 g-xl-5">
+
+            <article class="col-12 col-lg-8">
+
+                <figure class="bp-cover">
+                    <img src="{{ post.cover.url }}" alt="{{ post.title }}"
+                         width="{{ post.cover_width }}" height="{{ post.cover_height }}"
+                         fetchpriority="high" decoding="async">
+                </figure>
+
+                <!-- Written in the admin with the rich text editor -->
+                <div class="bp-content">
+                    {{ post.content|safe }}
+                </div>
+
+            </article>
+
+            {% if latest_posts %}
+            <aside class="col-12 col-lg-4" aria-label="Recent blogs">
+                <!-- Stays in place while the article scrolls (desktop only) -->
+                <div class="bp-side">
+                    <h2 class="bp-side-title">Recent Blogs</h2>
+
+                    <ul class="bp-recent">
+                        {% for item in latest_posts %}
+                        <li class="bp-recent-item">
+                            <img class="bp-recent-thumb" src="{{ item.cover.url }}" alt=""
+                                 width="80" height="80" loading="lazy" decoding="async">
+                            <div class="bp-recent-text">
+                                {% if item.category %}<span class="bp-recent-cat">{{ item.category.name }}</span>{% endif %}
+                                <a href="{{ item.get_absolute_url }}" class="blog-link stretched-link">{{ item.title }}</a>
+                                <span class="bp-recent-date">{{ item.published_on|date:"F j, Y" }}{% if item.author %} &middot; {{ item.author.name }}{% endif %}</span>
+                            </div>
+                        </li>
+                        {% endfor %}
+                    </ul>
+
+                    <a href="{% url 'childapp:blog' %}" class="bp-side-all">
+                        View all articles
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </a>
+                </div>
+            </aside>
+            {% endif %}
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

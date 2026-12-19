@@ -1,0 +1,377 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}About — Children Book {% endblock %}
+
+
+{% block content %}
+
+<section class="page-hero" style="background-image: url('{% static 'images/about-banner.webp' %}');">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 col-md-8 col-lg-6">
+
+                <div class="hero-badge page-hero-badge">
+                    <span>Children’s book illustrators</span>
+                </div>
+
+                <h1 class="hero-title page-hero-title">
+                    Meet the illustrators behind the worlds we create at Children’s Book
+                </h1>
+
+                <p class="hero-description">
+                    Children’s Book was founded in 2012 in Technopark, Trivandrum, by [[founder names]]. Since then, we’ve partnered with authors around the world to bring their stories to life.
+
+                </p>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="about-section" data-counter-section>
+    <div class="container">
+
+        <h2 class="about-heading text-center">About Children’s Book</h2>
+
+        <div class="row g-3">
+
+            <!-- Left card -->
+            <div class="col-12 col-lg-6">
+                <div class="about-card h-100">
+                    <h3 class="about-card-title">
+                        Children’s book illustrators who give every story its own world
+                    </h3>
+                    <p class="about-card-text">
+                        Our children’s book team is [[25 to 30]] people who work exclusively on picture books: character designers, illustrators, colorists, a book formatter, project managers, an art director and a creative director. We work closely with each author to shape a distinct visual world for their story, from the first character sketch to the final page.
+                    </p>
+                    <p class="about-card-text mb-0">
+                        [[Why the founders started the studio, in their own words, about 25 words.]] Every illustration we make for your book is yours to keep.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right card -->
+            <div class="col-12 col-lg-6">
+                <div class="about-card h-100">
+                    <h3 class="about-card-title">Why Choose Us?</h3>
+                    <ul class="about-list">
+                        <li><b>One team, start to finish:</b> the same studio designs your characters, illustrates every spread, sets the layout and prepares your print-ready files.</li>
+                        <li><b>You approve every stage:</b> you see your characters first, then rough sketches, then color, and nothing moves on until you’ve said yes.</li>
+                        <li><b>Your story stays yours:</b> we sign an NDA before we start, and you own the artwork, the character designs and the source files.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="col-12 col-md-4">
+                <div class="about-stat h-100">
+                    <span class="about-stat-number" data-count data-target="14" data-suffix="+">14+</span>
+                    <span class="about-stat-label">Years illustrating children’s books</span>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <div class="about-stat h-100">
+                    <span class="about-stat-number" data-count data-target="30" data-suffix="+">30+</span>
+                    <span class="about-stat-label">People in our children’s book team</span>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <div class="about-stat h-100">
+                    <span class="about-stat-number" data-count data-target="100" data-suffix="%">100%</span>
+                    <span class="about-stat-label">Of the artwork is yours to keep</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="capabilities-section" data-capabilities>
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <h2 class="section-title mx-auto">Our Creative Capabilities</h2>
+            <p class="section-subtitle center-text mx-auto mt-3">
+                Everything your children’s book needs, from the first character sketch to print-ready files and an animated trailer for launch.
+            </p>
+        </div>
+
+        <div class="row align-items-center g-4 g-lg-5">
+
+            <!-- List (shown below the animation on mobile) -->
+            <div class="col-12 col-lg-6 order-2 order-lg-1">
+                <div class="cap-list" role="tablist" aria-orientation="vertical">
+
+                    <button type="button" class="cap-item is-active" role="tab" id="cap-tab-0"
+                            aria-selected="true" aria-controls="cap-panel-0" tabindex="0">
+                        <span class="cap-title">Character design</span>
+                        <span class="cap-desc"><span class="cap-desc-text">Your main characters, refined with you first.</span></span>
+                    </button>
+
+                    <button type="button" class="cap-item" role="tab" id="cap-tab-1"
+                            aria-selected="false" aria-controls="cap-panel-1" tabindex="-1">
+                        <span class="cap-title">Illustration and spreads</span>
+                        <span class="cap-desc"><span class="cap-desc-text">Full-page illustrations and spreads in your style.</span></span>
+                    </button>
+
+                    <button type="button" class="cap-item" role="tab" id="cap-tab-2"
+                            aria-selected="false" aria-controls="cap-panel-2" tabindex="-1">
+                        <span class="cap-title">Cover design and layout</span>
+                        <span class="cap-desc"><span class="cap-desc-text">Front and back cover, trim, bleed and text.</span></span>
+                    </button>
+
+                    <button type="button" class="cap-item" role="tab" id="cap-tab-3"
+                            aria-selected="false" aria-controls="cap-panel-3" tabindex="-1">
+                        <span class="cap-title">Print-ready files</span>
+                        <span class="cap-desc"><span class="cap-desc-text">Ready for Amazon KDP, IngramSpark or any printer.</span></span>
+                    </button>
+
+                    <button type="button" class="cap-item" role="tab" id="cap-tab-4"
+                            aria-selected="false" aria-controls="cap-panel-4" tabindex="-1">
+                        <span class="cap-title">Animated book trailers</span>
+                        <span class="cap-desc"><span class="cap-desc-text">A short trailer and read-along video for launch.</span></span>
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- Animation stage -->
+            <div class="col-12 col-lg-6 order-1 order-lg-2">
+                <div class="cap-stage">
+                    <div class="cap-panel is-active" role="tabpanel" id="cap-panel-0" aria-labelledby="cap-tab-0">
+                        <img src="{% static 'images/2151034120.jpg' %}" alt="2D and 3D animation" decoding="async">
+                    </div>
+                    <div class="cap-panel" role="tabpanel" id="cap-panel-1" aria-labelledby="cap-tab-1">
+                        <img src="{% static 'images/31193.jpg' %}" alt="Commercial and media" loading="lazy" decoding="async">
+                    </div>
+                    <div class="cap-panel" role="tabpanel" id="cap-panel-2" aria-labelledby="cap-tab-2">
+                        <img src="{% static 'images/2151034120.jpg' %}" alt="Illustration and digital art" loading="lazy" decoding="async">
+                    </div>
+                    <div class="cap-panel" role="tabpanel" id="cap-panel-3" aria-labelledby="cap-tab-3">
+                        <img src="{% static 'images/31193.jpg' %}" alt="Specialized visuals" loading="lazy" decoding="async">
+                    </div>
+                    <div class="cap-panel" role="tabpanel" id="cap-panel-4" aria-labelledby="cap-tab-4">
+                        <img src="{% static 'images/2151034120.jpg' %}" alt="Post-production" loading="lazy" decoding="async">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ===== Team ===== -->
+<section class="team-section">
+    <div class="container">
+
+        <div class="services-header">
+            <span class="service-pill">Our leadership</span>
+            <h2 class="section-title">The people setting the vision</h2>
+            <p class="section-subtitle center-text mt-3 d-none">
+                Editors, Illustrators, And Production Leads Who Make Sure Every Title Earns Its Place On The Shelf.
+            </p>
+        </div>
+
+        <div class="row g-3 team-grid">
+
+            {% for member in team %}
+            <div class="col-6 col-md-4 col-lg-3">
+                <article class="team-card">
+                    <img src="{{ member.photo.url }}" alt="{{ member.name }}"
+                         width="{{ member.photo_width }}" height="{{ member.photo_height }}"
+                         loading="lazy" decoding="async">
+                    <div class="team-info">
+                        <h3 class="team-name">{{ member.name }}</h3>
+                        <p class="team-role">{{ member.role }}</p>
+                    </div>
+                </article>
+            </div>
+            {% endfor %}
+
+        </div>
+    </div>
+</section>
+
+{% if showcase %}
+<section class="recog-section"
+    {% if showcase.awards_background %}
+        style="background-image: url('{{ showcase.awards_background.url }}');"
+    {% else %}
+        style="background-image: url('{% static 'images/awards-bg.jpg' %}');"
+    {% endif %}>
+    <div class="container">
+
+        <div class="recog-video">
+            <button type="button" class="video-card"
+                    data-bs-toggle="modal"
+                    data-bs-target="#showreelModal"
+                    data-video-url="{{ showcase.video_url }}"
+                    aria-label="Play video">
+                <img src="{{ showcase.video_thumbnail.url }}" alt=""
+                     width="{{ showcase.thumb_width }}" height="{{ showcase.thumb_height }}"
+                     loading="lazy" decoding="async">
+                <span class="video-play" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                         stroke-width="1.8" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+                </span>
+            </button>
+        </div>
+
+        <p class="recog-text">{{ showcase.awards_text }}</p>
+
+        {% if awards %}
+        <div class="recog-badges">
+            {% for award in awards %}
+            <img src="{{ award.image.url }}" alt="{{ award.title }}"
+                 width="{{ award.image_width }}" height="{{ award.image_height }}"
+                 loading="lazy" decoding="async">
+            {% endfor %}
+        </div>
+        {% endif %}
+
+    </div>
+</section>
+{% endif %}
+
+<section class="studio-section">
+    <div class="container">
+        <div class="row align-items-center g-4 g-lg-4">
+
+            <!-- Staggered images -->
+            <div class="col-12 col-lg-6">
+                <div class="studio-images">
+                    <figure class="studio-img">
+                        <img src="{% static 'images/image44.png' %}" alt="Prayan Animation studio building"
+                             width="900" height="600" loading="lazy" decoding="async">
+                    </figure>
+                    <figure class="studio-img studio-img-offset">
+                        <img src="{% static 'images/image44.png' %}" alt="Prayan Animation campus"
+                             width="900" height="600" loading="lazy" decoding="async">
+                    </figure>
+                </div>
+            </div>
+
+            <!-- Text -->
+            <div class="col-12 col-lg-6">
+                <h2 class="studio-title">
+                    A Technopark studio built around one thing: children’s stories.
+                </h2>
+
+                <p class="studio-text">
+                    Our studio sits in Technopark, Trivandrum, where one in-house team has illustrated children’s books since 2012. Character designers, illustrators and colorists work side by side, so your book never passes between freelancers.
+                </p>
+                <p class="studio-text">
+                    You’ll have one project manager from your first message to your final files, and an art director who looks at every page before you do. You see your characters first, then rough sketches of every spread, then color. Nothing moves to the next stage until you’ve said yes to the last one.
+                </p>
+
+                <ul class="studio-tags">
+                    <li>Picture books</li>
+                    <li>Character design</li>
+                    <li>Watercolor</li>
+                    <li>Digital Color</li>
+                    <li>Book covers</li>
+                    <li>Print-ready files</li>
+                    <li>Book trailers</li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+{% if testimonials %}
+<section class="vt-section">
+    <div class="container">
+
+        <div class="services-header">
+            <span class="service-pill"> Real authors, real books</span>
+            <h2 class="section-title vt-title"> What our authors say about us</h2>
+            <p class="section-subtitle center-text mt-3">
+                Many of our authors had never published a book before. Here they tell you, in their own words, how working with us went.
+            </p>
+        </div>
+
+        <div class="vt-slider" data-vt-slider>
+            <div class="vt-track" tabindex="0" aria-label="Video testimonials">
+
+                {% for t in testimonials %}
+                <article class="vt-card">
+                    <button type="button" class="vt-video"
+                            data-bs-toggle="modal"
+                            data-bs-target="#showreelModal"
+                            data-video-url="{{ t.video_url }}"
+                            data-video-ratio="vertical"
+                            aria-label="Play video from {{ t.name }}">
+                        <img src="{{ t.thumbnail.url }}" alt=""
+                             width="{{ t.thumb_width }}" height="{{ t.thumb_height }}"
+                             loading="lazy" decoding="async">
+                        <span class="vt-play" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                                 stroke-width="1.8" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+                        </span>
+                    </button>
+
+                    <div class="vt-author">
+                        {% if t.avatar %}
+                        <img class="vt-avatar" src="{{ t.avatar.url }}" alt=""
+                             width="80" height="80" loading="lazy" decoding="async">
+                        {% endif %}
+                        <div>
+                            <h3 class="vt-name">{{ t.name }}</h3>
+                            <p class="vt-role">{{ t.role }}</p>
+                        </div>
+                    </div>
+                </article>
+                {% endfor %}
+
+            </div>
+
+            <div class="vt-controls" data-vt-controls hidden>
+                <button type="button" class="vt-arrow" data-vt-prev aria-label="Previous testimonials">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+                </button>
+                <button type="button" class="vt-arrow" data-vt-next aria-label="Next testimonials">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+                </button>
+            </div>
+        </div>
+
+    </div>
+</section>
+{% endif %}
+
+<section class="author-hub">
+    <div class="container-fluid">
+
+        <div class="production-section" style="background-image:url('{% static 'images/author-hub-about.webp' %}');">
+            <div class="production-overlay"></div>
+            <div class="production-content">
+                <!-- Pill -->
+                <div class="service-pill d-none">
+                    <span class="pill-text ">Author Production Hub</span>
+                </div>
+                <!-- Heading -->
+                <h2 class="production-title">Ready to see your story as a real book?</h2>
+                <!-- Description -->
+                <p class="production-description">
+                    Tell us about your book: your manuscript or a short summary, the page count and any style you love. We’ll respond at the earliest opportunity with a quote and a suggested schedule.
+                </p>
+
+                <a href="#" class="btn production-btn">
+                    Get my free book quote
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

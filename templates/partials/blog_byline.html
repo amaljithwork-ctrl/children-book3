@@ -1,0 +1,13 @@
+{% if post.author %}
+<div class="blog-byline">
+    {% if post.author.photo %}
+    <img class="blog-byline-photo" src="{{ post.author.photo.url }}" alt="" width="36" height="36" loading="lazy" decoding="async">
+    {% else %}
+    <span class="blog-byline-photo blog-byline-initial" aria-hidden="true">{{ post.author.name|slice:":1" }}</span>
+    {% endif %}
+    <div class="blog-byline-text">
+        <strong>{{ post.author.name }}</strong>
+        {% if post.author.designation %}<span>{{ post.author.designation }}</span>{% endif %}
+    </div>
+</div>
+{% endif %}
