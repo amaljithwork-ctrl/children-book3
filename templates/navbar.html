@@ -1,5 +1,6 @@
 {% load static %}
 
+{% with current=request.resolver_match.url_name %}
 <header class="main-header">
 
     <nav class="navbar navbar-expand-lg">
@@ -7,7 +8,7 @@
         <div class="container">
 
             <!-- Logo -->
-            <a class="navbar-brand" href="/">
+            <a class="navbar-brand" href="{% url 'childapp:home' %}">
                 <img src="{% static 'images/children-books.png' %}" alt="Children Books">
             </a>
 
@@ -15,7 +16,10 @@
             <button class="navbar-toggler"
                     type="button"
                     data-bs-toggle="collapse"
-                    data-bs-target="#navbarNav">
+                    data-bs-target="#navbarNav"
+                    aria-controls="navbarNav"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
 
                 <span class="navbar-toggler-icon"></span>
 
@@ -26,35 +30,35 @@
                 <ul class="navbar-nav">
 
                     <li class="nav-item">
-                        <a class="nav-link active" href="{% url 'childapp:home' %}">Home</a>
+                        <a class="nav-link{% if current == 'home' %} active{% endif %}" href="{% url 'childapp:home' %}">Home</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'childapp:about' %}">About</a>
+                        <a class="nav-link{% if current == 'about' %} active{% endif %}" href="{% url 'childapp:about' %}">About</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'childapp:services' %}">Services</a>
+                        <a class="nav-link{% if current == 'services' %} active{% endif %}" href="{% url 'childapp:services' %}">Services</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'childapp:books' %}">Books</a>
+                        <a class="nav-link{% if current == 'books' or current == 'book_detail' %} active{% endif %}" href="{% url 'childapp:books' %}">Books</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'childapp:authors' %}">Authors</a>
+                        <a class="nav-link{% if current == 'authors' or current == 'author_detail' %} active{% endif %}" href="{% url 'childapp:authors' %}">Authors</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'childapp:comics' %}">Comics</a>
+                        <a class="nav-link{% if current == 'comics' %} active{% endif %}" href="{% url 'childapp:comics' %}">Comics</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'childapp:blog' %}">Blog</a>
+                        <a class="nav-link{% if current == 'blog' or current == 'blog_detail' %} active{% endif %}" href="{% url 'childapp:blog' %}">Blog</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'childapp:contact' %}">Contact</a>
+                        <a class="nav-link{% if current == 'contact' %} active{% endif %}" href="{% url 'childapp:contact' %}">Contact</a>
                     </li>
 
                 </ul>
@@ -63,13 +67,16 @@
 
             <div class="navbar-actions d-none d-lg-flex">
 
-                <a href="#" class="btn contact-btn">
+                <a href="{% url 'childapp:contact' %}" class="btn contact-btn">
                     Contact Us
-                    <img src="{% static 'icons/tabler_arrow-up-white.png' %}">
+                    <img src="{% static 'icons/tabler_arrow-up-white.png' %}" alt="">
                 </a>
 
-                <button class="menu-btn">
-                    <img src="{% static 'icons/tabler_menu-3.png' %}">
+                <!-- Opens the side menu (desktop only: this whole block is hidden on phones) -->
+                <button class="menu-btn" type="button"
+                        data-bs-toggle="offcanvas" data-bs-target="#siteMenu"
+                        aria-controls="siteMenu" aria-label="Open menu">
+                    <img src="{% static 'icons/tabler_menu-3.png' %}" alt="">
                 </button>
 
             </div>
@@ -79,3 +86,72 @@
     </nav>
 
 </header>
+
+
+<!-- ===== Side menu (offcanvas): studio info, not a copy of the top bar. Desktop only (d-none d-lg-flex) ===== -->
+<div class="offcanvas offcanvas-end site-menu d-none d-lg-flex" tabindex="-1" id="siteMenu" aria-labelledby="siteMenuLabel">
+
+    <div class="offcanvas-header">
+        <a class="site-menu-logo" href="{% url 'childapp:home' %}">
+            <img src="{% static 'images/children-books.png' %}" alt="Children Books">
+        </a>
+        <h2 class="visually-hidden" id="siteMenuLabel">About and contact</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close panel"></button>
+    </div>
+
+    <div class="offcanvas-body">
+
+        <!-- About: edit this text here -->
+        <section>
+            <p class="site-menu-title">About us</p>
+            <p class="site-menu-about">
+                We are a children's book illustration studio in Technopark, Trivandrum. Since 2012 our in-house team has
+                illustrated more than 500 children's books for authors in the US, the UK and Europe, from the first
+                character sketch to print-ready pages.
+            </p>
+        </section>
+
+        <!-- Contact details (from "Contact page details" in the admin) -->
+        {% if contact_info %}
+        <section>
+            <p class="site-menu-title">Get in touch</p>
+            <ul class="site-menu-contact">
+                {% if contact_info.email %}<li><a href="mailto:{{ contact_info.email }}">{{ contact_info.email }}</a></li>{% endif %}
+                {% if contact_info.phone %}<li><a href="tel:{{ contact_info.phone|cut:' ' }}">{{ contact_info.phone }}</a></li>{% endif %}
+                {% if contact_info.address %}<li>{{ contact_info.address|linebreaksbr }}</li>{% endif %}
+                {% if contact_info.hours %}<li>{{ contact_info.hours }}</li>{% endif %}
+            </ul>
+        </section>
+        {% endif %}
+
+        <!-- The three newest articles -->
+        {% if menu_posts %}
+        <section>
+            <p class="site-menu-title">Latest from the blog</p>
+            <ul class="site-menu-posts">
+                {% for item in menu_posts %}
+                <li class="site-menu-post">
+                    <img class="site-menu-thumb" src="{{ item.cover.url }}" alt="" width="64" height="64" loading="lazy" decoding="async">
+                    <div class="site-menu-post-text">
+                        <a href="{{ item.get_absolute_url }}" class="stretched-link">{{ item.title }}</a>
+                        <span>{{ item.published_on|date:"M j, Y" }}</span>
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
+            <a href="{% url 'childapp:blog' %}" class="site-menu-more">
+                Read all articles
+                <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+        </section>
+        {% endif %}
+
+        <a href="{% url 'childapp:contact' %}" class="btn hero-btn-primary site-menu-cta">
+            Get my free book quote
+            <img src="{% static 'icons/tabler_arrow-up-white.png' %}" alt="">
+        </a>
+
+    </div>
+
+</div>
+{% endwith %}
