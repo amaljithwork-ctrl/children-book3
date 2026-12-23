@@ -1,4 +1,4 @@
-{% load static %}
+{% load static seo_tags %}
 
 <!doctype html>
 <html lang="en">
@@ -9,66 +9,45 @@
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
     <link rel="stylesheet" href="{% static 'css/custom-cursor.css' %}">
 
-    <title>
-      {% if post and post.meta_title %}
-          {{ post.meta_title }}
-
-      {% elif book and book.meta_title %}
-          {{ book.meta_title }}
-
-      {% elif seo and seo.meta_title %}
-          {{ seo.meta_title }}
-
-      {% else %}
-          Children Books by Prayan Animations
-      {% endif %}
-    </title>
+    <title>{% if post and post.meta_title %}{{ post.meta_title }}{% elif book and book.meta_title %}{{ book.meta_title }}{% elif seo and seo.meta_title %}{{ seo.meta_title }}{% else %}{% block title %}Children Books by Prayan Animations{% endblock %}{% endif %}</title>
 
 
-    {% if seo %}
+    {% if post %}
 
-    <meta name="description" content="{{ seo.meta_description }}">
-    <meta name="robots" content="{{ seo.robots }}">
-
-    <link rel="canonical"
-          href="{% if seo.canonical_url %}{{ seo.canonical_url }}{% else %}{{ request.build_absolute_uri }}{% endif %}">
-
-
-    {% elif post %}
-
-    {% if post.meta_description %}
-    <meta name="description" content="{{ post.meta_description }}">
-    {% endif %}
-
+    <meta name="description" content="{% if post.meta_description %}{{ post.meta_description }}{% else %}{{ post.card_excerpt|striptags|truncatechars:160 }}{% endif %}">
     <meta name="robots" content="{{ post.robots }}">
-
     <link rel="canonical"
-          href="{% if post.canonical_url %}{{ post.canonical_url }}{% else %}{{ request.build_absolute_uri }}{% endif %}">
+          href="{% if post.canonical_url %}{{ post.canonical_url }}{% else %}{{ request.scheme }}://{{ request.get_host }}{{ request.path }}{% endif %}">
 
 
     {% elif book %}
 
-    {% if book.meta_description %}
-    <meta name="description" content="{{ book.meta_description }}">
-    {% endif %}
-
+    <meta name="description" content="{% if book.meta_description %}{{ book.meta_description }}{% else %}{{ book.summary|striptags|truncatechars:160|default:book.title }}{% endif %}">
     <meta name="robots" content="{{ book.robots }}">
-
     <link rel="canonical"
-          href="{% if book.canonical_url %}{{ book.canonical_url }}{% else %}{{ request.build_absolute_uri }}{% endif %}">
+          href="{% if book.canonical_url %}{{ book.canonical_url }}{% else %}{{ request.scheme }}://{{ request.get_host }}{{ request.path }}{% endif %}">
 
+
+    {% elif seo %}
+
+    {% if seo.meta_description %}<meta name="description" content="{{ seo.meta_description }}">{% endif %}
+    <meta name="robots" content="{{ seo.robots }}">
+    <link rel="canonical"
+          href="{% if seo.canonical_url %}{{ seo.canonical_url }}{% else %}{{ request.scheme }}://{{ request.get_host }}{{ request.path }}{% endif %}">
 
     {% endif %}
 
     <!-- Open Graph -->
-    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Prayan Animations">
+    <meta property="og:type" content="{% if post %}article{% else %}website{% endif %}">
+    <meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
     {% if post %}
 
     <meta property="og:title"
           content="{% if post.og_title %}{{ post.og_title }}{% else %}{{ post.title }}{% endif %}">
 
     <meta property="og:description"
-          content="{% if post.og_description %}{{ post.og_description }}{% else %}{{ post.meta_description }}{% endif %}">
+          content="{% if post.og_description %}{{ post.og_description }}{% elif post.meta_description %}{{ post.meta_description }}{% else %}{{ post.card_excerpt|striptags|truncatechars:160 }}{% endif %}">
 
     {% if post.og_image %}
     <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ post.og_image.url }}">
@@ -83,7 +62,7 @@
           content="{% if book.og_title %}{{ book.og_title }}{% else %}{{ book.title }}{% endif %}">
 
     <meta property="og:description"
-          content="{% if book.og_description %}{{ book.og_description }}{% else %}{{ book.meta_description }}{% endif %}">
+          content="{% if book.og_description %}{{ book.og_description }}{% elif book.meta_description %}{{ book.meta_description }}{% else %}{{ book.summary|striptags|truncatechars:160|default:book.title }}{% endif %}">
 
     {% if book.og_image %}
     <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ book.og_image.url }}">
@@ -94,8 +73,8 @@
 
     {% elif seo %}
 
-    <meta property="og:title" content="{{ seo.og_title }}">
-    <meta property="og:description" content="{{ seo.og_description }}">
+    <meta property="og:title" content="{{ seo.og_title|default:seo.meta_title }}">
+    <meta property="og:description" content="{{ seo.og_description|default:seo.meta_description }}">
 
     {% if seo.og_image %}
     <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ seo.og_image.url }}">
@@ -109,17 +88,19 @@
     {% if post %}
 
     <meta name="twitter:title" content="{{ post.meta_title|default:post.title }}">
-    <meta name="twitter:description" content="{{ post.meta_description }}">
+    <meta name="twitter:description" content="{{ post.meta_description|default:post.card_excerpt|striptags|truncatechars:160 }}">
 
     {% if post.og_image %}
     <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{{ post.og_image.url }}">
+    {% elif post.cover %}
+    <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{{ post.cover.url }}">
     {% endif %}
 
 
     {% elif book %}
 
     <meta name="twitter:title" content="{{ book.meta_title|default:book.title }}">
-    <meta name="twitter:description" content="{{ book.meta_description }}">
+    <meta name="twitter:description" content="{{ book.meta_description|default:book.summary|striptags|truncatechars:160 }}">
 
     {% if book.og_image %}
     <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{{ book.og_image.url }}">
@@ -149,23 +130,17 @@
 
     {% if post and post.schema_json %}
 
-    <script type="application/ld+json">
-    {{ post.schema_json|safe }}
-    </script>
+    <script type="application/ld+json">{{ post.schema_json|jsonld|safe }}</script>
 
 
     {% elif book and book.schema_json %}
 
-    <script type="application/ld+json">
-    {{ book.schema_json|safe }}
-    </script>
+    <script type="application/ld+json">{{ book.schema_json|jsonld|safe }}</script>
 
 
     {% elif seo and seo.schema_json %}
 
-    <script type="application/ld+json">
-    {{ seo.schema_json|safe }}
-    </script>
+    <script type="application/ld+json">{{ seo.schema_json|jsonld|safe }}</script>
 
     {% endif %}
 

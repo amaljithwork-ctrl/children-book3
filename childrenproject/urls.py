@@ -22,10 +22,15 @@ from django.urls import path, include
 
 from childapp.sitemaps import sitemaps
 
+from django.views.generic import TemplateView
+
+
 urlpatterns = [
     path('admin/', admin.site.urls),
 
     path('sitemap.xml', sitemap, {'sitemaps': sitemaps}, name='django.contrib.sitemaps',),
+
+    path('robots.txt', TemplateView.as_view(template_name='robots.txt', content_type='text/plain')),
 
     path('', include('childapp.urls')),
     path('tinymce/', include('tinymce.urls')),
