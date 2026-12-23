@@ -25,7 +25,7 @@
 
                     <span>A children's book illustration studio in Technopark, Trivandrum</span>
 
-                    <img src="{% static 'icons/tabler_arrow-up.png' %}">
+                    <img src="{% static 'icons/tabler_arrow-up.png' %}" class="d-none">
                 </div>
                 <!-- Heading -->
                 <h1 class="hero-title">
@@ -45,7 +45,7 @@
 
                     <a href="{% url 'childapp:books' %}" class="btn hero-btn-secondary">
                         See books we've illustrated
-                        <img src="{% static 'icons/streamline_live-video-solid.png' %}" alt="">
+                        <img src="{% static 'icons/streamline_live-video-solid.png' %}" alt="" class="d-none">
                     </a>
 
                 </div>
@@ -140,7 +140,7 @@
 
         <div class="services-header">
             <!-- Pill Badge -->
-            <div class="service-pill">
+            <div class="service-pill d-none">
               <span class="pill-text">Services we provide</span>
             </div>
 
@@ -278,7 +278,7 @@
 
         <div class="services-header">
             <!-- Pill Badge -->
-            <div class="service-pill">
+            <div class="service-pill d-none">
               <span class="pill-text">Latest Books</span>
             </div>
 
@@ -387,11 +387,11 @@
 
         <div class="services-header">
             <!-- Pill Badge -->
-            <div class="service-pill">
+            <div class="service-pill d-none">
               <span class="pill-text">What parents say</span>
             </div>
 
-            <h2 class="section-title">What authors and parents say about working with Children’s Book</h2>
+            <h2 class="section-title" style="max-width: 780px;">What authors and parents say about working with Children Books</h2>
 
             <p class="section-subtitle center-text mt-2">
                 Discover what it’s like to collaborate with an award-winning creative team that values your voice, honors your vision, and brings your characters to life.
@@ -449,6 +449,47 @@
 </section>
 {% endif %}
 
+
+<section class="author-hub">
+    <div class="container-fluid">
+
+        <div class="production-section" style="background-image:url('{% static 'images/cover-section-2.webp' %}');">
+            <div class="production-overlay"></div>
+            <div class="production-content">
+                <!-- Pill -->
+                <div class="service-pill">
+                    <span class="pill-text">Author Production Hub</span>
+                </div>
+                <!-- Heading -->
+                <h2 class="production-title">From Script To Screen And Page</h2>
+                <!-- Description -->
+                <p class="production-description">
+                    Partner With Our Studio To Access Professional Storyboarding,
+                    Custom Cartoons, Dynamic Animations, And Full-Service
+                    Publishing. Tell Us About Your Project, And Let's Map Out
+                    Its Visual Future.
+                </p>
+
+                <!-- Form -->
+                <form class="production-form">
+                    <input type="email" placeholder="Enter Your Email To Get Started">
+                    <button type="submit">Pitch Your Project</button>
+                </form>
+
+                <div class="production-divider">
+                    <span>OR</span>
+                </div>
+
+                <a href="#" class="btn production-btn">
+                    Book a Consultation via Calendly
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
 {% if blog_featured %}
 <section class="testimonial-section">
     <div class="container">
@@ -497,45 +538,6 @@
 </section>
 {% endif %}
 
-<section class="author-hub">
-    <div class="container-fluid">
-
-        <div class="production-section" style="background-image:url('{% static 'images/cover-section-2.webp' %}');">
-            <div class="production-overlay"></div>
-            <div class="production-content">
-                <!-- Pill -->
-                <div class="service-pill">
-                    <span class="pill-text">Author Production Hub</span>
-                </div>
-                <!-- Heading -->
-                <h2 class="production-title">From Script To Screen And Page</h2>
-                <!-- Description -->
-                <p class="production-description">
-                    Partner With Our Studio To Access Professional Storyboarding,
-                    Custom Cartoons, Dynamic Animations, And Full-Service
-                    Publishing. Tell Us About Your Project, And Let's Map Out
-                    Its Visual Future.
-                </p>
-
-                <!-- Form -->
-                <form class="production-form">
-                    <input type="email" placeholder="Enter Your Email To Get Started">
-                    <button type="submit">Pitch Your Project</button>
-                </form>
-
-                <div class="production-divider">
-                    <span>OR</span>
-                </div>
-
-                <a href="#" class="btn production-btn">
-                    Book a Consultation via Calendly
-                </a>
-            </div>
-
-        </div>
-
-    </div>
-</section>
 
 <section class="faq-section" style="background-image:url('{% static 'images/PCB_Site_07.webp' %}');">
     <div class="container-fluid">
