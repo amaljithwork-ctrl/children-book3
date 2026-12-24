@@ -311,12 +311,12 @@ body.has-custom-cursor .cursor-ring {
     border-radius: 12px;
 
     background: transparent;
-    border: 2px solid rgba(15, 17, 14, 0.5);
+    border: 2px solid rgba(206, 67, 34, 1);
 
     font-family: "DM Sans", sans-serif;
     font-size: 14px;
     font-weight: 600;
-    color: #2a2a2a;
+    color: rgba(206, 67, 34, 1);
     text-decoration: none;
 
     transition: color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
@@ -329,7 +329,7 @@ body.has-custom-cursor .cursor-ring {
     bottom: -120%;
     width: 120%;
     height: 120%;
-    background: #0F110E;
+    background: rgba(206, 67, 34, 1);
     border-radius: 45% 55% 0 0 / 30% 30% 0 0;
     z-index: -1;
     transition: bottom 0.55s cubic-bezier(.4, 0, .2, 1);
@@ -342,7 +342,7 @@ body.has-custom-cursor .cursor-ring {
 
 .btn.hero-btn-secondary:hover {
     color: #fff;
-    border-color: #0F110E;
+    border-color: rgba(206, 67, 34, 1);
     box-shadow: 0 10px 24px rgba(15, 17, 14, 0.2);
 }
 
@@ -2847,7 +2847,7 @@ body.has-custom-cursor .cursor-ring {
     display: grid;
     place-items: center;
     border-radius: 50%;
-    background: #0F110E;
+    background: rgba(206, 67, 34, 1);
     color: #fff;
     transition: background 0.3s ease, transform 0.3s ease;
 }
@@ -2863,7 +2863,7 @@ body.has-custom-cursor .cursor-ring {
 }
 
 .svc-card:hover .svc-arrow {
-    background: #0B6BFF;
+    background: rgba(13, 161, 201, 1);
     transform: translateX(3px);
 }
 
