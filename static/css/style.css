@@ -1387,10 +1387,10 @@ body.has-custom-cursor .cursor-ring {
     inset: 0;
     z-index: 1;
     background: linear-gradient(90deg,
-        rgba(206, 67, 34, 1) 0%,
-        rgba(206, 67, 34, 0.75) 35%,
-        rgba(206, 67, 34, 0.28) 65%,
-        rgba(206, 67, 34, 0) 100%);
+        rgba(13, 161, 201, 1) 0%,
+        rgba(13, 161, 201, .75) 35%,
+        rgba(13, 161, 201, .28) 65%,
+        rgba(13, 161, 201, 0) 100%);
     /*background: linear-gradient(90deg,
         rgba(0, 0, 0, 1) 0%,
         rgba(0, 0, 0, .75) 35%,
