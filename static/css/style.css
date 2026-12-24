@@ -791,6 +791,13 @@ body.has-custom-cursor .cursor-ring {
     align-items: center;
 }
 
+@media (max-width: 767.98px) {
+    .section-bg-image {
+        background-position: 64% bottom; /* Try 58%–70% depending on exact export */
+        align-items: flex-start;
+    }
+}
+
 .section-bg-image-2 {
     width: 100%;
     min-height: 660px;
