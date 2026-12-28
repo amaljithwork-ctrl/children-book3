@@ -865,7 +865,30 @@ body.has-custom-cursor .cursor-ring {
     max-width: 40rem;
 }
 
+
 .section-bg-image {
+    width: 100%;
+    min-height: 60rem;
+    padding: clamp(4rem, 7vw, 7rem) 0 0;   /* space above the content */
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    background-size: cover;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-start;               /* content at the top (was: center) */
+}
+
+@media (max-width: 767.98px) {
+    .section-bg-image {
+        padding-top: 3.5rem;
+        background-position: 64% bottom;   /* keep your own value here */
+        align-items: flex-start;
+    }
+}
+
+
+/*.section-bg-image {
     width: 100%;
     min-height: 60rem;
     background-repeat: no-repeat;
@@ -879,7 +902,7 @@ body.has-custom-cursor .cursor-ring {
 
 @media (max-width: 767.98px) {
     .section-bg-image {
-        background-position: 64% bottom; /* Try 58%–70% depending on exact export */
+        background-position: 64% bottom;
         align-items: flex-start;
     }
 }
@@ -894,7 +917,7 @@ body.has-custom-cursor .cursor-ring {
     overflow: hidden;
     display: flex;
     align-items: center;
-}
+}*/
 
 
 /* ==========================================================
