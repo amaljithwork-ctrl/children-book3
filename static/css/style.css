@@ -142,7 +142,7 @@ body.has-custom-cursor .cursor-ring {
 }
 
 .nav-link:hover {
-    color: #0DA1C9 !important;
+    color: #1E4161 !important;
 }
 
 .menu-btn {
@@ -190,8 +190,8 @@ body.has-custom-cursor .cursor-ring {
     padding: 14px 20px;
     border-radius: 12px;
 
-    background: #0DA1C9;
-    border: 2px solid #0DA1C9;
+    background: #1E4161;
+    border: 2px solid #1E4161;
 
     font-family: "DM Sans", sans-serif;
     font-size: 14px;
@@ -221,7 +221,7 @@ body.has-custom-cursor .cursor-ring {
 }
 
 .btn.contact-btn:hover {
-    color: #0DA1C9;
+    color: #1E4161;
     box-shadow: 0 8px 20px rgba(11, 107, 255, 0.25);
 }
 
@@ -250,8 +250,8 @@ body.has-custom-cursor .cursor-ring {
 
     padding: 14px 20px;
     border-radius: 12px;
-    background: #0DA1C9;
-    border: 2px solid #0DA1C9;
+    background: #1E4161;
+    border: 2px solid #1E4161;
 
     font-family: "DM Sans", sans-serif;
     font-size: 14px;
@@ -280,7 +280,7 @@ body.has-custom-cursor .cursor-ring {
 }
 
 .btn.hero-btn-primary:hover {
-    color: #0DA1C9;
+    color: #1E4161;
     box-shadow: 0 10px 24px rgba(11, 107, 255, 0.28);
 }
 
@@ -1005,7 +1005,7 @@ body.has-custom-cursor .cursor-ring {
 }
 
 .card.book-card:hover .card-title {
-    color: #0DA1C9;
+    color: #1E4161;
 }
 
 .book-author {
@@ -1560,7 +1560,7 @@ body.has-custom-cursor .cursor-ring {
 }
 
 .production-form button:hover {
-    background: #005be0;
+    background: #D8330C;
 }
 
 .production-divider {
@@ -1595,7 +1595,7 @@ body.has-custom-cursor .cursor-ring {
 }
 
 .btn.production-btn:hover {
-    background: #005be0;
+    background: #D8330C;
     color: #fff;
 }
 
@@ -1801,7 +1801,7 @@ body.has-custom-cursor .cursor-ring {
     padding: 0 26px;
     border: none;
     border-radius: 12px;
-    background: #042E82;
+    background: #CE4322;
     color: #fff;
     font-family: "DM Sans", sans-serif;
     font-size: 14px;
@@ -1809,7 +1809,7 @@ body.has-custom-cursor .cursor-ring {
 }
 
 .btn.sub-btn:hover {
-    background: #042E82;
+    background: #D8330C;
     color: #fff;
 }
 
@@ -2109,7 +2109,7 @@ body.has-custom-cursor .cursor-ring {
 }
 
 .cap-item:focus-visible {
-    outline: 2px solid #0DA1C9;
+    outline: 2px solid #1E4161;
     outline-offset: -2px;
     border-radius: 4px;
 }
@@ -2125,7 +2125,7 @@ body.has-custom-cursor .cursor-ring {
 }
 
 .cap-item:hover .cap-title {
-    color: #0DA1C9;
+    color: #1E4161;
 }
 
 /* Smooth open/close with no fixed heights and no JS measuring */
@@ -2375,7 +2375,7 @@ body.has-custom-cursor .cursor-ring {
 }
 
 .video-card:focus-visible {
-    outline: 2px solid #0DA1C9;
+    outline: 2px solid #1E4161;
     outline-offset: 4px;
 }
 
@@ -2504,7 +2504,7 @@ body.has-custom-cursor .cursor-ring {
 }
 
 .studio-tags li:hover {
-    background: #0DA1C9;
+    background: #1E4161;
     color: #fff;
 }
 
@@ -2559,7 +2559,7 @@ body.has-custom-cursor .cursor-ring {
 }
 
 .vt-track:focus-visible {
-    outline: 2px solid #0DA1C9;
+    outline: 2px solid #1E4161;
     outline-offset: 4px;
     border-radius: 8px;
 }
@@ -2599,7 +2599,7 @@ body.has-custom-cursor .cursor-ring {
 }
 
 .vt-video:focus-visible {
-    outline: 2px solid #0DA1C9;
+    outline: 2px solid #1E4161;
     outline-offset: 3px;
 }
 
@@ -2621,7 +2621,7 @@ body.has-custom-cursor .cursor-ring {
 
 .vt-video:hover .vt-play {
     transform: scale(1.12);
-    background: #0DA1C9;
+    background: #1E4161;
     color: #fff;
 }
 
@@ -2686,8 +2686,8 @@ body.has-custom-cursor .cursor-ring {
 }
 
 .vt-arrow:hover:not(:disabled) {
-    background: #0DA1C9;
-    border-color: #0DA1C9;
+    background: #1E4161;
+    border-color: #1E4161;
     color: #fff;
 }
 
@@ -2697,7 +2697,7 @@ body.has-custom-cursor .cursor-ring {
 }
 
 .vt-arrow:focus-visible {
-    outline: 2px solid #0DA1C9;
+    outline: 2px solid #1E4161;
     outline-offset: 3px;
 }
 
@@ -2889,7 +2889,7 @@ body.has-custom-cursor .cursor-ring {
 }
 
 .svc-card:focus-visible {
-    outline: 2px solid #0DA1C9;
+    outline: 2px solid #1E4161;
     outline-offset: 3px;
 }
 
@@ -2912,7 +2912,7 @@ body.has-custom-cursor .cursor-ring {
     stroke-linejoin: round;
 }
 
-.svc-ico-blue   { background: #EAF4FF; color: #0DA1C9; }
+.svc-ico-blue   { background: #EAF4FF; color: #1E4161; }
 .svc-ico-amber  { background: #FFF6DB; color: #E8890C; }
 .svc-ico-violet { background: #EEF0FF; color: #5B4BDB; }
 
@@ -3272,7 +3272,7 @@ body.has-custom-cursor .cursor-ring {
 }
 
 .books-search input:focus {
-    border-color: #0DA1C9;
+    border-color: #1E4161;
     background: #fff;
     box-shadow: 0 0 0 3px rgba(11, 107, 255, 0.15);
 }
@@ -3418,7 +3418,7 @@ body.has-custom-cursor .cursor-ring {
 }
 
 .filter-reset:hover {
-    color: #0DA1C9;
+    color: #1E4161;
 }
 
 .filter-group {
@@ -3488,14 +3488,14 @@ body.has-custom-cursor .cursor-ring {
 }
 
 .filter-check input:checked + span::before {
-    border-color: #0DA1C9;
-    background-color: #0DA1C9;
+    border-color: #1E4161;
+    background-color: #1E4161;
     background-image: var(--check);
 }
 
 .filter-check input:focus-visible + span::before,
 .filter-chip input:focus-visible + span {
-    outline: 2px solid #0DA1C9;
+    outline: 2px solid #1E4161;
     outline-offset: 2px;
 }
 
@@ -3540,13 +3540,13 @@ body.has-custom-cursor .cursor-ring {
 }
 
 .filter-chip input:checked + span {
-    border-color: #0DA1C9;
+    border-color: #1E4161;
     background: #EAF3FF;
 }
 
 .filter-chip input:checked + span::before {
-    border-color: #0DA1C9;
-    background-color: #0DA1C9;
+    border-color: #1E4161;
+    background-color: #1E4161;
     background-image: var(--check);
 }
 
@@ -3570,7 +3570,7 @@ body.has-custom-cursor .cursor-ring {
 }
 
 .filter-input:focus {
-    border-color: #0DA1C9;
+    border-color: #1E4161;
     box-shadow: 0 0 0 3px rgba(11, 107, 255, 0.15);
 }
 
@@ -3649,8 +3649,8 @@ body.has-custom-cursor .cursor-ring {
 
 .filter-toggle:hover,
 .filter-toggle[aria-expanded="true"] {
-    border-color: #0DA1C9;
-    color: #0DA1C9;
+    border-color: #1E4161;
+    color: #1E4161;
 }
 
 
@@ -3695,7 +3695,7 @@ body.has-custom-cursor .cursor-ring {
 }
 
 .cat-card:hover .cat-card-title a {
-    color: #0DA1C9;
+    color: #1E4161;
 }
 
 .cat-card-author {
@@ -3759,8 +3759,8 @@ body.has-custom-cursor .cursor-ring {
 }
 
 .cat-pager-link:hover {
-    border-color: #0DA1C9;
-    color: #0DA1C9;
+    border-color: #1E4161;
+    color: #1E4161;
 }
 
 .cat-pager-info {
@@ -3897,7 +3897,7 @@ body.has-custom-cursor .cursor-ring {
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: #0DA1C9;
+    color: #1E4161;
 }
 
 .bd-eyebrow-note {
@@ -3910,7 +3910,7 @@ body.has-custom-cursor .cursor-ring {
 .bd-eyebrow-note::before {
     content: "\2022";                   /* small dot between the two texts */
     margin-right: 0.5rem;
-    color: #0DA1C9;
+    color: #1E4161;
 }
 
 .bd-eyebrow span:first-child:last-child::before {
@@ -3946,14 +3946,14 @@ body.has-custom-cursor .cursor-ring {
 }
 
 .bd-author a:hover {
-    color: #0DA1C9;
+    color: #1E4161;
 }
 
 .bd-verified {
     width: 1rem;
     height: 1rem;
     fill: none;
-    stroke: #0DA1C9;
+    stroke: #1E4161;
     stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
@@ -4364,7 +4364,7 @@ body.has-custom-cursor .cursor-ring {
 
 .auth-field input:focus,
 .auth-field select:focus {
-    border-color: #0DA1C9;
+    border-color: #1E4161;
     background-color: #fff;
     box-shadow: 0 0 0 3px rgba(11, 107, 255, 0.15);
 }
@@ -4429,7 +4429,7 @@ body.has-custom-cursor .cursor-ring {
 
 .auth-chip:hover,
 .auth-chip.is-active {
-    background: #0DA1C9;
+    background: #1E4161;
     color: #fff;
 }
 
@@ -5041,7 +5041,7 @@ body.has-custom-cursor .cursor-ring {
 
 .blog-card:hover .blog-link,
 .blog-featured-card:hover .blog-link {
-    color: #0DA1C9;
+    color: #1E4161;
 }
 
 /* Fixed picture shape, so cards line up whatever the uploaded size */
@@ -5184,7 +5184,7 @@ body.has-custom-cursor .cursor-ring {
 }
 
 .bp-back:hover {
-    color: #0DA1C9;
+    color: #1E4161;
 }
 
 .bp-title {
@@ -5260,13 +5260,13 @@ body.has-custom-cursor .cursor-ring {
 .bp-content blockquote {
     margin: 2rem 0;
     padding: 0.5rem 0 0.5rem 1.25rem;
-    border-left: 4px solid #0DA1C9;
+    border-left: 4px solid #1E4161;
     font-style: italic;
     color: #333;
 }
 
 .bp-content a {
-    color: #0DA1C9;
+    color: #1E4161;
     text-decoration: underline;
     text-underline-offset: 3px;
 }
@@ -5370,7 +5370,7 @@ body.has-custom-cursor .cursor-ring {
 }
 
 .bp-recent-item:hover .blog-link {
-    color: #0DA1C9;
+    color: #1E4161;
 }
 
 .bp-recent-thumb {
@@ -5437,7 +5437,7 @@ body.has-custom-cursor .cursor-ring {
 
 .bp-side-all:hover {
     gap: 0.625rem;
-    color: #0DA1C9;
+    color: #1E4161;
 }
 
 
@@ -5515,7 +5515,7 @@ body.has-custom-cursor .cursor-ring {
     stroke-linejoin: round;
 }
 
-.ct-ico-blue   { background: #EAF4FF; color: #0DA1C9; }
+.ct-ico-blue   { background: #EAF4FF; color: #1E4161; }
 .ct-ico-green  { background: #E3F8EC; color: #14A058; }
 .ct-ico-amber  { background: #FFF6DB; color: #E8890C; }
 .ct-ico-violet { background: #EEF0FF; color: #5B4BDB; }
@@ -5540,7 +5540,7 @@ body.has-custom-cursor .cursor-ring {
 }
 
 .ct-info-item a:hover {
-    color: #0DA1C9;
+    color: #1E4161;
 }
 
 .ct-info-empty {
@@ -5619,7 +5619,7 @@ body.has-custom-cursor .cursor-ring {
 }
 
 .ct-input:focus {
-    border-color: #0DA1C9;
+    border-color: #1E4161;
     background: #fff;
     box-shadow: 0 0 0 3px rgba(11, 107, 255, 0.15);
 }
@@ -6210,7 +6210,7 @@ body.has-custom-cursor .cursor-ring {
 }
 
 .site-menu-contact a:hover {
-    color: #0DA1C9;
+    color: #1E4161;
 }
 
 /* ----- Latest articles ----- */
@@ -6265,7 +6265,7 @@ body.has-custom-cursor .cursor-ring {
 }
 
 .site-menu-post:hover .site-menu-post-text a {
-    color: #0DA1C9;
+    color: #1E4161;
 }
 
 .site-menu-post-text span {
@@ -6299,7 +6299,7 @@ body.has-custom-cursor .cursor-ring {
 
 .site-menu-more:hover {
     gap: 0.625rem;
-    color: #0DA1C9;
+    color: #1E4161;
 }
 
 .btn.hero-btn-primary.site-menu-cta {
