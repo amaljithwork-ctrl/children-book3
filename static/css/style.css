@@ -629,14 +629,23 @@ body.has-custom-cursor .cursor-ring {
 
 
 /* ==========================================================
-   STORY SECTION
+   STORY SECTION (replace your .story-section, .story-text and .word rules with this)
+   Leave .story-ambient as it is: the script animates it while you scroll.
+   Needs the small .story-deco block of HTML inside the section (see the note in the chat).
 ========================================================== */
 
 .story-section {
     position: relative;
     overflow: hidden;
     padding: 96px 0;
-    background: #fff;
+    /* Sky blue at the top (melts into the hero), sunny yellow and sky glows in the top corners,
+       warm peach and lavender glows low down */
+    background:
+        radial-gradient(34rem 20rem at 5% 86%, rgba(255, 183, 120, 0.55), rgba(255, 183, 120, 0) 70%),
+        radial-gradient(36rem 22rem at 97% 80%, rgba(167, 139, 250, 0.45), rgba(167, 139, 250, 0) 70%),
+        radial-gradient(30rem 16rem at 93% 8%, rgba(255, 214, 102, 0.38), rgba(255, 214, 102, 0) 70%),
+        radial-gradient(30rem 16rem at 7% 10%, rgba(125, 211, 252, 0.45), rgba(125, 211, 252, 0) 70%),
+        linear-gradient(180deg, #DDEEFF 0%, #EFF7FF 50%, #FFFFFF 100%);
 }
 
 .story-ambient {
@@ -668,27 +677,104 @@ body.has-custom-cursor .cursor-ring {
     z-index: 2;
 }
 
+
+/* ----- Floating shapes (seven small decorations that gently move) ----- */
+
+.story-deco {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.deco {
+    position: absolute;
+    display: block;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    will-change: transform;
+}
+
+/* The left ones sit just outside the text on the left, the right ones on the right */
+.deco-star   { left: calc(50% - 610px);  top: 12%; width: 3rem;   height: 3rem;   animation: decoTwinkle 3.2s ease-in-out infinite; }
+.deco-heart  { left: calc(50% - 600px);  top: 46%; width: 2.4rem; height: 2.4rem; animation: decoPulse 2.2s ease-in-out infinite; }
+.deco-dot    { left: calc(50% - 560px);  top: 80%; width: 1.3rem; height: 1.3rem; animation: decoFloat 4.5s ease-in-out infinite; }
+
+.deco-spark  { right: calc(50% - 610px); top: 12%; width: 2.4rem; height: 2.4rem; animation: decoSpin 14s linear infinite; }
+.deco-pencil { right: calc(50% - 600px); top: 40%; width: 3rem;   height: 3rem;   animation: decoWobble 4s ease-in-out infinite; }
+.deco-ring   { right: calc(50% - 570px); top: 62%; width: 1.8rem; height: 1.8rem; animation: decoFloat 5.5s ease-in-out infinite reverse; }
+.deco-wave   { right: calc(50% - 610px); top: 80%; width: 3.6rem; height: 3.6rem; animation: decoDrift 4.8s ease-in-out infinite; }
+
+.deco-star {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z' fill='%23FFC107'/%3E%3C/svg%3E");
+}
+
+.deco-heart {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z' fill='%23FF5C8A'/%3E%3C/svg%3E");
+}
+
+.deco-dot {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%23FF6F91'/%3E%3C/svg%3E");
+}
+
+.deco-spark {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z' fill='%238B5CF6'/%3E%3C/svg%3E");
+}
+
+.deco-pencil {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg transform='rotate(45 12 12)'%3E%3Crect x='9' y='1' width='6' height='3.5' rx='1' fill='%23FF6F91'/%3E%3Crect x='9' y='4.5' width='6' height='2' fill='%23C0C7D1'/%3E%3Crect x='9' y='6.5' width='6' height='11' fill='%23FFC107'/%3E%3Cpath d='M9 17.5h6L12 23z' fill='%23F4C79A'/%3E%3Cpath d='M10.6 20.6h2.8L12 23z' fill='%23334155'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.deco-ring {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='8' fill='none' stroke='%23FF9F43' stroke-width='4'/%3E%3C/svg%3E");
+}
+
+.deco-wave {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 12c3-6 5-6 8 0s5 6 8 0 4-6 4-6' fill='none' stroke='%230FB5A6' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* Only transform and opacity change, so the movement is cheap for the browser */
+@keyframes decoFloat   { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+@keyframes decoDrift   { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(12px); } }
+@keyframes decoPulse   { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+@keyframes decoSpin    { to { transform: rotate(360deg); } }
+@keyframes decoTwinkle { 0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; } 50% { transform: scale(1.25) rotate(20deg); opacity: .8; } }
+@keyframes decoWobble  { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(8deg) translateY(-6px); } }
+
+/* Too narrow: the shapes would sit on the text */
+@media (max-width: 1279.98px) {
+    .story-deco { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .deco { animation: none; }
+}
+
+
+/* ----- Text ----- */
+
 .story-text {
-    max-width: 1100px;
+    max-width: 1040px;
     margin: 0 auto;
     text-align: center;
     font-family: "DM Sans", sans-serif;
-    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-size: clamp(1.6rem, 2.7vw, 2.2rem);     /* the biggest size is 2.2rem (was 2.5rem) */
     font-weight: 500;
     line-height: 1.5;
     letter-spacing: -0.03em;
-    color: #111;
+    color: #0F1B3D;                               /* deep navy instead of plain black */
 }
 
+/* Words light up one by one while you scroll (the script adds .lit) */
 .story-text .word {
-    color: rgba(0, 0, 0, .28);
+    color: rgba(15, 27, 61, .22);
     transition: color .25s linear;
 }
 
 .story-text .word.lit {
-    color: rgba(0, 0, 0, 1);
+    color: #0F1B3D;
 }
-
 
 /* ==========================================================
    SECTION HEADINGS / PILLS
