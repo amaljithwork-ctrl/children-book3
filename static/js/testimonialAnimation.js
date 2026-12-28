@@ -7,6 +7,9 @@ document.addEventListener("DOMContentLoaded", () => {
         const wrapper = track.parentElement;
         const originalCards = [...track.children];
 
+        // No reviews in this row: nothing to animate
+        if (!originalCards.length) return;
+
         const gap = parseFloat(
             getComputedStyle(track).gap
         ) || 12;
@@ -30,7 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
            TO NEVER SHOW EMPTY SPACE
         -------------------------------- */
 
-        let originalWidth = getOriginalWidth();
+        const originalWidth = getOriginalWidth();
 
         while (track.scrollWidth < wrapper.offsetWidth + originalWidth * 2) {
 
@@ -47,23 +50,25 @@ document.addEventListener("DOMContentLoaded", () => {
            STARTING POSITION
         -------------------------------- */
 
-        let position;
-
-        if (index === 0) {
-
-            // TOP ROW STARTS FROM LEFT
-            position = 0;
-
-        } else {
-
-            // BOTTOM ROW STARTS OFFSET
-            // so there is NO EMPTY SPACE
-            position = -originalWidth;
-
-        }
-
+        // Top row starts at 0, bottom row starts offset
+        let position = index === 0 ? 0 : -originalWidth;
 
         const speed = index === 0 ? 0.45 : 0.38;
+
+
+        /* --------------------------------
+           PAUSE ON HOVER
+        -------------------------------- */
+
+        let isPaused = false;
+
+        wrapper.addEventListener("pointerenter", () => {
+            isPaused = true;
+        });
+
+        wrapper.addEventListener("pointerleave", () => {
+            isPaused = false;
+        });
 
 
         /* --------------------------------
@@ -72,30 +77,32 @@ document.addEventListener("DOMContentLoaded", () => {
 
         function animate() {
 
-            if (index === 0) {
+            if (!isPaused) {
 
-                // TOP ROW MOVES LEFT
-                position -= speed;
+                if (index === 0) {
 
-                if (position <= -originalWidth) {
-                    position += originalWidth;
-                }
+                    // TOP ROW MOVES LEFT
+                    position -= speed;
 
-            } else {
+                    if (position <= -originalWidth) {
+                        position += originalWidth;
+                    }
 
-                // BOTTOM ROW MOVES RIGHT
-                position += speed;
+                } else {
 
-                if (position >= 0) {
-                    position -= originalWidth;
+                    // BOTTOM ROW MOVES RIGHT
+                    position += speed;
+
+                    if (position >= 0) {
+                        position -= originalWidth;
+                    }
+
                 }
 
             }
 
-
             track.style.transform =
                 `translate3d(${position}px, 0, 0)`;
-
 
             requestAnimationFrame(animate);
 
